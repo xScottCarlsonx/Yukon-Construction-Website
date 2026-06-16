@@ -1,0 +1,8 @@
+node_modules/
+temporary screenshots/
+Similar Websites/
+CLAUDE.md
+screenshot.mjs
+serve.mjs
+package.json
+package-lock.json

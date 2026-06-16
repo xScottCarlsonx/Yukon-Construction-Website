@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yukon Construction | Luxury Mountain Builders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ═══ TOKENS ═══════════════════════════════════════════ */
+    :root {
+      --yellow:   #F2C53D;
+      --yellow-dk:#C49B1E;
+      --graphite: #2B2B2B;
+      --carbon:   #141414;
+      --onyx:     #0C0C0C;
+      --silver:   #B8B5AE;
+      --sand:     #EAE6DC;
+      --sand-lt:  #F2EEE6;
+      --muted:    #8A8580;
+      --white:    #FFFFFF;
+      --border:   rgba(255,255,255,0.10);
+      --font-d:   "Playfair Display", Georgia, serif;
+      --font-b:   "Montserrat", -apple-system, sans-serif;
+      --h:        72px; /* nav height */
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body, html { width: 100vw; overflow-x: hidden; background: var(--onyx); }
+    body { font-family: var(--font-b); color: var(--sand); font-size: 16px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══ UTILITY ══════════════════════════════════════════ */
+    .label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow);
+    }
+    .btn-y {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 14px 30px;
+      transition: opacity 0.2s;
+    }
+    .btn-y:hover { opacity: 0.88; }
+    .btn-ghost {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 400; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sand);
+      border: 1px solid rgba(234,230,220,0.38); padding: 14px 30px;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sand); }
+
+    /* ═══ NAV ═══════════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      height: var(--h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10,10,10,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo img { height: 58px; width: auto; display: block; }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+      color: rgba(234,230,220,0.68); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 10px 22px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ═══ HERO ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/mountain-luxury-cabin/1920/1080') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.78) 0%, rgba(8,8,8,0.30) 60%, rgba(8,8,8,0.10) 100%),
+        linear-gradient(to top, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.22) 38%, rgba(8,8,8,0) 72%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      flex: 1; display: flex; flex-direction: column; justify-content: flex-end;
+      align-items: center;
+      padding: var(--h) 64px 152px;
+    }
+    .hero-text { max-width: 820px; padding-bottom: 56px; text-align: center; }
+    .hero-label { margin-bottom: 64px; }
+    .hero-h1 {
+      font-family: var(--font-d); font-size: clamp(36px, 4.5vw, 66px);
+      font-weight: 500; line-height: 1.06; letter-spacing: -0.02em;
+      color: var(--sand-lt); margin-bottom: 20px;
+    }
+    .hero-desc {
+      font-size: 16px; font-weight: 300; line-height: 1.75;
+      color: rgba(234,230,220,0.68); max-width: 720px; margin-bottom: 36px;
+      margin-left: auto; margin-right: auto;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; }
+
+    /* Stats bar — overlays the hero image */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      display: flex; align-items: stretch;
+      background: rgba(8,8,8,0.20);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .stat-item {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center;
+      padding: 32px 20px;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 1px; height: 50%;
+      background: rgba(255,255,255,0.12);
+    }
+    .stat-num {
+      font-family: var(--font-d); font-size: clamp(30px, 3.4vw, 50px);
+      font-weight: 400; line-height: 1; color: var(--yellow); margin-bottom: 8px;
+    }
+    .stat-desc {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    /* ═══ SERVICES ═══════════════════════════════════════════ */
+    .services {
+      background: var(--onyx); padding: 160px 0 120px;
+    }
+    .services-head { margin-bottom: 52px; padding: 0 64px; }
+    .services-tabs-wrap { padding: 0 64px; }
+    .services-head .label { margin-bottom: 16px; display: block; }
+    .services-title {
+      font-family: var(--font-d); font-size: clamp(26px, 3vw, 42px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.15; max-width: 620px;
+    }
+
+    /* Tab row */
+    .services-tabs {
+      display: flex; gap: 0; margin-bottom: 0;
+    }
+    .tab-btn {
+      font-family: var(--font-b); font-size: 13px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); background: transparent; border: none;
+      padding: 20px 0; margin-right: 40px; cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+      position: relative;
+    }
+    .tab-btn:hover { color: var(--sand); }
+    .tab-btn.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+    /* Tab panels */
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      margin: 0 64px;
+    }
+    .tab-img {
+      overflow: hidden; aspect-ratio: 4/3; background: var(--graphite);
+    }
+    .tab-img img { transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .tab-panel.active .tab-img img { transform: scale(1.02); }
+    .tab-body {
+      padding: 56px 48px; background: var(--carbon);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .tab-service-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 18px;
+    }
+    .tab-h3 {
+      font-family: var(--font-d); font-size: clamp(24px, 2.6vw, 36px);
+      font-weight: 500; line-height: 1.2; color: var(--sand-lt); margin-bottom: 22px;
+    }
+    .tab-h3 em { font-style: italic; color: var(--silver); }
+    .tab-p {
+      font-size: 15px; font-weight: 300; line-height: 1.82;
+      color: var(--muted); margin-bottom: 36px;
+    }
+
+    /* ═══ FEATURED PROJECTS ══════════════════════════════════ */
+    .projects { background: var(--onyx); padding: 120px 0; }
+    .projects-head { padding: 0 64px; margin-bottom: 56px; }
+    .projects-head .label { margin-bottom: 16px; display: block; }
+    .projects-title {
+      font-family: var(--font-d); font-size: clamp(30px, 3.2vw, 48px);
+      font-weight: 500; color: var(--sand-lt);
+    }
+    .projects-title em { font-style: italic; }
+
+    /* Scroll track */
+    .projects-track-wrap { position: relative; }
+    .projects-track {
+      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      padding: 0 0 40px;
+    }
+    .projects-track::-webkit-scrollbar { display: none; }
+    .projects-track::after { content: ''; display: block; flex-shrink: 0; width: 64px; }
+    .project-card:first-child { margin-left: 64px; }
+
+    .project-card {
+      flex: 0 0 900px; scroll-snap-align: start;
+      position: relative; overflow: hidden; border-radius: 0;
+      background: var(--graphite); cursor: pointer;
+    }
+    .project-card-img {
+      height: 500px; overflow: hidden; position: relative;
+    }
+    .project-card-img img { transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .project-card:hover .project-card-img img { transform: scale(1.04); }
+    .project-card-img::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(12,12,12,0.82) 0%, transparent 52%);
+    }
+    .project-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      padding: 32px 36px;
+    }
+    .project-community {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 8px;
+    }
+    .project-name {
+      font-family: var(--font-d); font-size: 26px; font-weight: 500;
+      color: var(--sand-lt); line-height: 1.2;
+    }
+
+    /* Project card "View Project" hover text */
+    .project-view-text {
+      position: absolute; bottom: 36px; right: 36px; z-index: 3;
+      font-family: var(--font-b); font-size: 11px; font-style: normal;
+      font-weight: 500; letter-spacing: 0.20em; text-transform: uppercase;
+      color: var(--yellow);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .project-card:hover .project-view-text {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* Arrow nav */
+    .projects-arrows {
+      display: flex; gap: 10px; padding: 0 64px;
+    }
+    .arrow-btn {
+      width: 48px; height: 48px; background: var(--graphite);
+      border: 1px solid var(--border); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sand); font-size: 18px; transition: background 0.2s, color 0.2s;
+    }
+    .arrow-btn:hover { background: var(--yellow); color: var(--onyx); border-color: var(--yellow); }
+
+    /* ═══ TESTIMONIALS ═══════════════════════════════════════ */
+    .testimonials {
+      position: relative; overflow: hidden;
+    }
+    .test-bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/luxury-home-dusk/1920/1080') center/cover no-repeat;
+    }
+    .test-bg-overlay {
+      position: absolute; inset: 0;
+      background: rgba(8,8,8,0.82);
+    }
+    .test-inner {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .test-left {
+      position: sticky; top: 0; height: 100vh; align-self: start;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      padding: 88px 64px 80px;
+    }
+    .test-left .label { margin-bottom: 22px; display: block; }
+    .test-left-title {
+      font-family: var(--font-d); font-size: clamp(30px, 3.6vw, 52px);
+      font-weight: 500; line-height: 1.12; color: var(--sand-lt); margin-bottom: 24px;
+    }
+    .test-left-title em { font-style: italic; color: var(--silver); }
+    .test-left-desc {
+      font-size: 15px; font-weight: 300; line-height: 1.82;
+      color: var(--muted); max-width: 520px; margin-bottom: 40px;
+    }
+    /* narrow the testimonials CTA button */
+    .test-left .btn-y { padding: 13px 22px; font-size: 11px; align-self: flex-start; }
+    .test-right {
+      padding: 88px 64px; display: flex; flex-direction: column; gap: 3px;
+    }
+    .test-card {
+      background: rgba(8,8,8,0.72);
+      backdrop-filter: blur(8px);
+      padding: 44px 40px; margin-bottom: 24px;
+    }
+    .test-card:last-child { margin-bottom: 100px; }
+    .test-quote-mark {
+      font-family: var(--font-d); font-size: 60px; line-height: 0.7;
+      color: var(--yellow); margin-bottom: 22px; display: block;
+    }
+    .test-quote {
+      font-family: var(--font-d); font-size: clamp(16px, 1.6vw, 20px);
+      font-weight: 400; font-style: italic; line-height: 1.68;
+      color: var(--sand-lt); margin-bottom: 26px;
+    }
+    .test-divider {
+      width: 40px; height: 1px; background: var(--yellow); margin-bottom: 16px;
+    }
+    .test-name {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 5px;
+    }
+    .test-location {
+      font-size: 12px; font-weight: 300; color: var(--muted);
+    }
+
+    /* ═══ QUICK LINKS ════════════════════════════════════════ */
+    .quicklinks-wrap { padding-top: 160px; background: var(--onyx); }
+    .quicklinks-header {
+      padding: 0 64px 64px;
+      text-align: center;
+    }
+    .quicklinks-header .label { margin-bottom: 16px; display: block; }
+    .quicklinks-header-title {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.15;
+    }
+    .quicklinks-header-title em { font-style: italic; color: var(--silver); }
+    .quicklinks {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .ql-item {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4; cursor: pointer;
+      background: var(--graphite);
+    }
+    .ql-item img { transition: transform 1.0s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .ql-item:hover img { transform: scale(1.07); }
+    .ql-item::after {
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(to top, rgba(8,8,8,0.82) 0%, rgba(8,8,8,0.18) 55%, transparent 100%);
+      transition: background 0.3s;
+    }
+    .ql-item:hover::after {
+      background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.30) 55%, transparent 100%);
+    }
+    .ql-body {
+      position: absolute; bottom: 32px; left: 28px; right: 28px; z-index: 2;
+    }
+    .ql-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 10px;
+    }
+    .ql-title {
+      font-family: var(--font-d); font-size: clamp(20px, 2vw, 28px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.2; margin-bottom: 16px;
+    }
+    .ql-arrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(234,230,220,0.60);
+      transition: color 0.2s, gap 0.2s;
+    }
+    .ql-item:hover .ql-arrow { color: var(--yellow); gap: 12px; }
+    .ql-arrow-icon {
+      width: 28px; height: 1px; background: currentColor;
+      position: relative; flex-shrink: 0;
+    }
+    .ql-arrow-icon::after {
+      content:''; position:absolute; right: 0; top: -3px;
+      width: 6px; height: 6px; border-top: 1px solid currentColor;
+      border-right: 1px solid currentColor; transform: rotate(45deg);
+    }
+
+    /* ═══ CTA STRIP ══════════════════════════════════════════ */
+    .cta-strip {
+      background: var(--carbon);
+      padding: 120px 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 48px;
+    }
+    .cta-strip-text {}
+    .cta-strip-label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 16px;
+    }
+    .cta-strip-h2 {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500; line-height: 1.12; color: var(--sand-lt);
+    }
+    .cta-strip-h2 em { font-style: italic; color: var(--silver); }
+    .cta-strip-actions { display: flex; gap: 16px; flex-shrink: 0; }
+
+    /* ═══ FOOTER ═════════════════════════════════════════════ */
+    .footer {
+      background: var(--onyx); border-top: 1px solid var(--border);
+      padding: 64px 64px 44px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 80px; margin-bottom: 56px;
+    }
+    .footer-logo img { height: 26px; width: auto; display: block; margin-bottom: 18px; }
+    .footer-tagline {
+      font-size: 13px; font-weight: 300; line-height: 1.70; color: var(--muted);
+    }
+    .footer-cols {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    }
+    .footer-col-hd {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 18px;
+    }
+    .footer-col-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-list a {
+      font-size: 13px; font-weight: 300; color: var(--muted); transition: color 0.2s;
+    }
+    .footer-col-list a:hover { color: var(--sand); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-legal { display: flex; gap: 20px; list-style: none; }
+    .footer-legal a { font-size: 12px; color: var(--muted); transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--sand); }
+    .footer-yellow-bar { height: 4px; background: var(--yellow); margin-top: 44px; }
+
+    /* ═══ SCROLL ANIMATION ═══════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════ -->
+  <nav class="nav">
+    <a href="#" class="nav-logo">
+      <img src="brand_assets/Yukon__HORIZONTAL_INVERSE.png" alt="Yukon Construction">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — HERO
+  ══════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="label hero-label">One of Park City's Premiere Builders</span>
+        <h1 class="hero-h1">Building Unparalleled<br>Mountain Luxury.</h1>
+        <p class="hero-desc">Let Yukon Construction build your dream home with a tried and trusted team that knows the intricacies of luxury mountain construction.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-y">View Our Work</a>
+          <a href="#contact" class="btn-ghost">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">15+</div>
+        <div class="stat-desc">Years in Business</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-desc">Homes Built</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-desc">Communities</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-desc">Team Members</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — BUILDING SERVICES
+  ══════════════════════════════════════════ -->
+  <section class="services" id="services">
+    <div class="services-head reveal">
+      <span class="label">What We Do</span>
+      <h2 class="services-title">A Variety of Building Services Depending on Your Vision</h2>
+    </div>
+
+    <div class="services-tabs-wrap">
+    <div class="services-tabs">
+      <button class="tab-btn active" onclick="switchTab('custom')">Custom Homes</button>
+      <button class="tab-btn" onclick="switchTab('remodel')">Distinctive Remodels</button>
+      <button class="tab-btn" onclick="switchTab('specs')">Specs &amp; Fractional Ownership</button>
+    </div>
+    </div>
+
+    <!-- Custom Homes -->
+    <div class="tab-panel active" id="tab-custom">
+      <div class="tab-img">
+        <img src="https://picsum.photos/seed/custom-mountain-home/800/600" alt="Custom Homes">
+      </div>
+      <div class="tab-body">
+        <p class="tab-service-label">Custom Homes</p>
+        <h3 class="tab-h3">Your Vision,<br><em>Perfectly Realized.</em></h3>
+        <p class="tab-p">From the first sketch to the final walkthrough, our custom home builds are a true collaboration between client and craftsman. We specialize in high-altitude, technically demanding builds — designing structures that are as breathtaking as the landscapes that surround them. Every detail is deliberate, every material hand-selected, every finish the work of trusted artisans.</p>
+        <a href="#contact" class="btn-y">Start Your Build</a>
+      </div>
+    </div>
+
+    <!-- Distinctive Remodels -->
+    <div class="tab-panel" id="tab-remodel">
+      <div class="tab-img">
+        <img src="https://picsum.photos/seed/luxury-remodel-interior/800/600" alt="Distinctive Remodels">
+      </div>
+      <div class="tab-body">
+        <p class="tab-service-label">Distinctive Remodels</p>
+        <h3 class="tab-h3">Transform What<br><em>Already Inspires.</em></h3>
+        <p class="tab-p">A remodel in the mountains is never just cosmetic — it's an opportunity to reinvent how a home feels and functions within its environment. Our team approaches every remodel with the same precision and care as a ground-up build. Whether it's an expanded great room, a reimagined kitchen, or a full structural transformation, we bring new life to existing homes without sacrificing their character.</p>
+        <a href="#contact" class="btn-y">Explore Remodels</a>
+      </div>
+    </div>
+
+    <!-- Specs & Fractional -->
+    <div class="tab-panel" id="tab-specs">
+      <div class="tab-img">
+        <img src="https://picsum.photos/seed/spec-mountain-property/800/600" alt="Specs and Fractional">
+      </div>
+      <div class="tab-body">
+        <p class="tab-service-label">Specs &amp; Fractional Ownership</p>
+        <h3 class="tab-h3">Exceptional Homes,<br><em>Ready to Own.</em></h3>
+        <p class="tab-p">Our spec homes represent the pinnacle of what mountain luxury can look like when unconstrained by timelines and budgets alone. Built to our own exacting standards and offered in select communities, these residences are available for immediate ownership — or as fractional shares for those seeking a premium mountain retreat without full-time commitment. Each home is designed to be a benchmark in its community.</p>
+        <a href="#contact" class="btn-y">View Available Homes</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — FEATURED PROJECTS
+  ══════════════════════════════════════════ -->
+  <section class="projects" id="projects">
+    <div class="projects-head reveal">
+      <span class="label">Featured Projects</span>
+      <h2 class="projects-title">You Think It,<br><em>We'll Build It.</em></h2>
+    </div>
+
+    <div class="projects-track-wrap">
+      <div class="projects-track" id="projectsTrack">
+
+        <div class="project-card">
+          <div class="project-card-img">
+            <img src="https://picsum.photos/seed/proj-mountain-modern/600/800" alt="The Ridgeline">
+          </div>
+          <div class="project-card-body">
+            <p class="project-community">Telluride, CO</p>
+            <h3 class="project-name">The Ridgeline Retreat</h3>
+          </div>
+          <span class="project-view-text">View Project</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-img">
+            <img src="https://picsum.photos/seed/proj-timber-stone/600/800" alt="Timber & Stone">
+          </div>
+          <div class="project-card-body">
+            <p class="project-community">Park City, UT</p>
+            <h3 class="project-name">Timber &amp; Stone Estate</h3>
+          </div>
+          <span class="project-view-text">View Project</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-img">
+            <img src="https://picsum.photos/seed/proj-alpine-glass/600/800" alt="Alpine Glass">
+          </div>
+          <div class="project-card-body">
+            <p class="project-community">Aspen, CO</p>
+            <h3 class="project-name">Alpine Glass House</h3>
+          </div>
+          <span class="project-view-text">View Project</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-img">
+            <img src="https://picsum.photos/seed/proj-pine-ridge/600/800" alt="Pine Ridge">
+          </div>
+          <div class="project-card-body">
+            <p class="project-community">Big Sky, MT</p>
+            <h3 class="project-name">Pine Ridge Compound</h3>
+          </div>
+          <span class="project-view-text">View Project</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-img">
+            <img src="https://picsum.photos/seed/proj-cliff-edge/600/800" alt="Cliff Edge">
+          </div>
+          <div class="project-card-body">
+            <p class="project-community">Vail, CO</p>
+            <h3 class="project-name">Cliff Edge Residence</h3>
+          </div>
+          <span class="project-view-text">View Project</span>
+        </div>
+
+        <div class="project-card">
+          <div class="project-card-img">
+            <img src="https://picsum.photos/seed/proj-creekside/600/800" alt="Creekside">
+          </div>
+          <div class="project-card-body">
+            <p class="project-community">Jackson, WY</p>
+            <h3 class="project-name">Creekside Lodge</h3>
+          </div>
+          <span class="project-view-text">View Project</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="projects-arrows" style="margin-top:20px;">
+      <button class="arrow-btn" id="projPrev" aria-label="Previous">&#8592;</button>
+      <button class="arrow-btn" id="projNext" aria-label="Next">&#8594;</button>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — TESTIMONIALS
+  ══════════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="test-bg"></div>
+    <div class="test-bg-overlay"></div>
+    <div class="test-inner">
+
+      <div class="test-left">
+        <span class="label">Client Stories</span>
+        <h2 class="test-left-title">Quality Homes and<br><em>Lasting Relationships.</em></h2>
+        <p class="test-left-desc">Every home we build comes with a relationship that extends far beyond the final walkthrough. Our clients become part of the Yukon family — and their stories speak for themselves.</p>
+        <a href="#contact" class="btn-y">Work With Us</a>
+      </div>
+
+      <div class="test-right">
+
+        <div class="test-card">
+          <span class="test-quote-mark">&ldquo;</span>
+          <p class="test-quote">Yukon didn't just build our home — they understood exactly what we wanted from the very first meeting. The craftsmanship is unmatched, and the process was seamless from groundbreak to move-in. We couldn't be more proud of what they created.</p>
+          <div class="test-divider"></div>
+          <p class="test-name">James &amp; Sarah Holbrook</p>
+          <p class="test-location">Custom Home — Telluride, CO</p>
+        </div>
+
+        <div class="test-card">
+          <span class="test-quote-mark">&ldquo;</span>
+          <p class="test-quote">Working with Yukon was an extraordinary experience. They pushed our vision further than we thought possible — incorporating materials and details we never would have discovered on our own. The result is a home that feels timeless.</p>
+          <div class="test-divider"></div>
+          <p class="test-name">Michael Brannigan</p>
+          <p class="test-location">Spec Home — Park City, UT</p>
+        </div>
+
+        <div class="test-card">
+          <span class="test-quote-mark">&ldquo;</span>
+          <p class="test-quote">We hired Yukon for a full remodel of our ski chalet and the transformation was remarkable. They preserved everything we loved about the original structure while bringing it completely into the modern era. The team was professional, communicative, and genuinely invested in the outcome.</p>
+          <div class="test-divider"></div>
+          <p class="test-name">Diane &amp; Robert Castillo</p>
+          <p class="test-location">Remodel — Aspen, CO</p>
+        </div>
+
+        <div class="test-card">
+          <span class="test-quote-mark">&ldquo;</span>
+          <p class="test-quote">From day one, it was clear that Yukon takes immense pride in their work. They treated our project as if it were their own home — anticipating problems before they arose and always recommending the best path forward rather than the easiest one.</p>
+          <div class="test-divider"></div>
+          <p class="test-name">Thomas &amp; Claire Waverly</p>
+          <p class="test-location">Custom Home — Big Sky, MT</p>
+        </div>
+
+        <div class="test-card">
+          <span class="test-quote-mark">&ldquo;</span>
+          <p class="test-quote">Our fractional ownership home exceeded every expectation. The build quality, the thoughtfulness of the design, the attention to mountain-specific engineering challenges — Yukon delivered something truly exceptional at every level.</p>
+          <div class="test-divider"></div>
+          <p class="test-name">The Ashford Family</p>
+          <p class="test-location">Fractional Ownership — Vail, CO</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       SECTION 5 — QUICK LINKS
+  ══════════════════════════════════════════ -->
+  <div class="quicklinks-wrap" id="about">
+  <div class="quicklinks-header reveal">
+    <span class="label">Explore Yukon</span>
+    <h2 class="quicklinks-header-title">Get to Know Us, and<br><em>What Makes Us Different.</em></h2>
+  </div>
+  <div class="quicklinks">
+
+    <a href="#" class="ql-item">
+      <img src="https://picsum.photos/seed/yukon-process/700/950" alt="Our Process">
+      <div class="ql-body">
+        <p class="ql-label">How We Work</p>
+        <h3 class="ql-title">Our Process</h3>
+        <span class="ql-arrow">Explore <span class="ql-arrow-icon"></span></span>
+      </div>
+    </a>
+
+    <a href="#" class="ql-item">
+      <img src="https://picsum.photos/seed/yukon-portfolio/700/950" alt="Portfolio">
+      <div class="ql-body">
+        <p class="ql-label">Our Work</p>
+        <h3 class="ql-title">Portfolio</h3>
+        <span class="ql-arrow">Explore <span class="ql-arrow-icon"></span></span>
+      </div>
+    </a>
+
+    <a href="#" class="ql-item">
+      <img src="https://picsum.photos/seed/yukon-team/700/950" alt="Our Team">
+      <div class="ql-body">
+        <p class="ql-label">The People</p>
+        <h3 class="ql-title">Our Team</h3>
+        <span class="ql-arrow">Explore <span class="ql-arrow-icon"></span></span>
+      </div>
+    </a>
+
+    <a href="#" class="ql-item">
+      <img src="https://picsum.photos/seed/yukon-about/700/950" alt="About Us">
+      <div class="ql-body">
+        <p class="ql-label">Who We Are</p>
+        <h3 class="ql-title">About Us</h3>
+        <span class="ql-arrow">Explore <span class="ql-arrow-icon"></span></span>
+      </div>
+    </a>
+
+  </div>
+  </div><!-- /.quicklinks-wrap -->
+
+  <!-- ══════════════════════════════════════════
+       CTA STRIP
+  ══════════════════════════════════════════ -->
+  <section class="cta-strip">
+    <div class="cta-strip-text">
+      <p class="cta-strip-label">Start Your Project</p>
+      <h2 class="cta-strip-h2">Ready to build something<br><em>extraordinary?</em></h2>
+    </div>
+    <div class="cta-strip-actions">
+      <a href="#contact" class="btn-y">Get a Quote</a>
+      <a href="#projects" class="btn-ghost">View Our Work</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="brand_assets/Yukon__HORIZONTAL_WHITE.png" alt="Yukon Construction">
+        </div>
+        <p class="footer-tagline">Building unparalleled mountain luxury — one home at a time.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-col-hd">Services</p>
+          <ul class="footer-col-list">
+            <li><a href="#">Custom Homes</a></li>
+            <li><a href="#">Distinctive Remodels</a></li>
+            <li><a href="#">Spec Homes</a></li>
+            <li><a href="#">Fractional Ownership</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Company</p>
+          <ul class="footer-col-list">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Team</a></li>
+            <li><a href="#">Our Process</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Portfolio</p>
+          <ul class="footer-col-list">
+            <li><a href="#">All Projects</a></li>
+            <li><a href="#">Custom Homes</a></li>
+            <li><a href="#">Remodels</a></li>
+            <li><a href="#">Communities</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Contact</p>
+          <ul class="footer-col-list">
+            <li><a href="#">Get a Quote</a></li>
+            <li><a href="#">Schedule a Call</a></li>
+            <li><a href="#">Visit Our Office</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Yukon Construction. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-yellow-bar"></div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    /* ── Services tab switching ── */
+    function switchTab(id) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+
+    /* ── Projects horizontal scroll ── */
+    const track = document.getElementById('projectsTrack');
+    const cardW = 900 + 16; // card width + gap
+    document.getElementById('projNext').addEventListener('click', () => {
+      track.scrollBy({ left: cardW, behavior: 'smooth' });
+    });
+    document.getElementById('projPrev').addEventListener('click', () => {
+      track.scrollBy({ left: -cardW, behavior: 'smooth' });
+    });
+
+    /* ── Scroll reveal ── */
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── Nav transparency on scroll ── */
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(10,10,10,0.96)'
+        : 'rgba(10,10,10,0.82)';
+    });
+  </script>
+</body>
+</html>
