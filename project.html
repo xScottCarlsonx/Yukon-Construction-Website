@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project | Yukon Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --yellow:   #F2C53D;
+      --yellow-dk:#C49B1E;
+      --graphite: #2B2B2B;
+      --carbon:   #141414;
+      --onyx:     #0C0C0C;
+      --silver:   #B8B5AE;
+      --sand:     #EAE6DC;
+      --sand-lt:  #F2EEE6;
+      --muted:    #8A8580;
+      --white:    #FFFFFF;
+      --border:   rgba(255,255,255,0.10);
+      --font-d:   "Playfair Display", Georgia, serif;
+      --font-b:   "Montserrat", -apple-system, sans-serif;
+      --h:        72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body, html { width: 100vw; overflow-x: hidden; background: var(--onyx); }
+    body { font-family: var(--font-b); color: var(--sand); font-size: 16px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    .label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow);
+    }
+    .btn-y {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 14px 30px;
+      transition: opacity 0.2s;
+    }
+    .btn-y:hover { opacity: 0.88; }
+
+    /* ═══ NAV ═══════════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 600;
+      height: var(--h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10,10,10,0.0);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    }
+    .nav.scrolled {
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border);
+    }
+    .nav-logo img { height: 58px; width: auto; display: block; }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+      color: rgba(234,230,220,0.80); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active { color: var(--white); }
+    .nav-cta {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 10px 22px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ═══ ABOVE-FOLD WRAPPER ════════════════════════════════ */
+    .proj-above-fold {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ═══ PROJECT HERO ══════════════════════════════════════ */
+    .proj-hero {
+      position: relative; flex: 1; min-height: 0; overflow: hidden;
+      background: var(--graphite);
+    }
+    .proj-hero-bg { position: absolute; inset: 0; }
+    .proj-hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top, rgba(6,6,6,0.94) 0%, rgba(6,6,6,0.24) 48%, rgba(6,6,6,0.06) 100%),
+        linear-gradient(to right, rgba(6,6,6,0.40) 0%, transparent 55%);
+    }
+    .proj-hero-content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 64px 80px;
+      z-index: 2;
+    }
+    .back-btn {
+      position: absolute; top: calc(var(--h) + 28px); left: 64px;
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: var(--font-b); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(234,230,220,0.75);
+      background: rgba(10,10,10,0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 10px 20px 10px 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .back-btn:hover {
+      color: var(--sand);
+      border-color: rgba(255,255,255,0.34);
+      background: rgba(10,10,10,0.88);
+    }
+    .back-arrow {
+      width: 24px; height: 1px; background: currentColor;
+      position: relative; flex-shrink: 0;
+    }
+    .back-arrow::before {
+      content: ''; position: absolute; left: 0; top: -3px;
+      width: 6px; height: 6px;
+      border-bottom: 1px solid currentColor; border-left: 1px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .proj-hero-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 18px;
+    }
+    .proj-hero-title {
+      font-family: var(--font-d); font-size: clamp(38px, 5.5vw, 76px);
+      font-weight: 500; line-height: 1.04; letter-spacing: -0.025em;
+      color: var(--sand-lt); margin-bottom: 14px;
+    }
+    .proj-hero-community {
+      font-size: 15px; font-weight: 300; letter-spacing: 0.06em;
+      color: rgba(234,230,220,0.58);
+    }
+
+    .scroll-hint {
+      position: absolute; right: 64px; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 3; pointer-events: none;
+    }
+    .scroll-hint-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: rgba(234,230,220,0.45);
+    }
+    .scroll-hint-line {
+      width: 1px; height: 40px; background: rgba(242,197,61,0.35);
+      position: relative; overflow: hidden;
+    }
+    .scroll-hint-line::after {
+      content: ''; position: absolute; top: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--yellow), transparent);
+      animation: scrollDrop 1.6s cubic-bezier(0.4,0,0.6,1) infinite;
+    }
+    @keyframes scrollDrop {
+      0% { top: -100%; } 100% { top: 200%; }
+    }
+
+    /* ═══ SPECS BAR ═════════════════════════════════════════ */
+    .proj-specs {
+      display: flex; align-items: stretch;
+      background: var(--carbon);
+      border-bottom: 1px solid var(--border);
+    }
+    .proj-spec-item {
+      flex: 1; padding: 40px 44px;
+      position: relative;
+    }
+    .proj-spec-item:not(:last-child)::after {
+      content: ''; position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 1px; height: 50%; background: var(--border);
+    }
+    .proj-spec-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 12px;
+    }
+    .proj-spec-val {
+      font-family: var(--font-d); font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 400; color: var(--sand-lt); line-height: 1.2;
+    }
+
+    /* ═══ DESCRIPTION ═══════════════════════════════════════ */
+    .proj-description {
+      background: var(--carbon);
+      padding: 56px 64px 64px;
+      position: relative;
+    }
+    .proj-desc-inner { max-width: 1060px; }
+    .proj-desc-heading {
+      font-family: var(--font-d); font-size: 22px; font-style: italic;
+      color: var(--yellow); margin-bottom: 20px; letter-spacing: 0.02em;
+    }
+    .proj-desc-text {
+      font-size: 17px; font-weight: 300; line-height: 1.90;
+      color: var(--muted);
+    }
+
+    /* ═══ GALLERY ════════════════════════════════════════════ */
+    .proj-gallery { background: var(--onyx); padding: 100px 0 120px; }
+
+    .gallery-section { margin-bottom: 80px; }
+    .gallery-section:last-child { margin-bottom: 0; }
+
+    .gallery-section-header {
+      display: flex; align-items: center; gap: 20px;
+      padding: 0 64px; margin-bottom: 40px;
+    }
+    .gallery-section-num {
+      font-family: var(--font-d); font-size: 14px; font-style: italic;
+      color: rgba(242,197,61,0.6); flex-shrink: 0; line-height: 1;
+    }
+    .gallery-section-title {
+      font-family: var(--font-d); font-size: clamp(26px, 3vw, 40px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1;
+    }
+    .gallery-section-rule {
+      display: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 0 64px;
+    }
+    .gallery-img {
+      overflow: hidden; cursor: pointer; position: relative;
+      background: var(--graphite); aspect-ratio: 3/2;
+    }
+    .gallery-img.gallery-hero {
+      grid-column: 1 / -1; aspect-ratio: 21/9;
+    }
+    .gallery-img img {
+      transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .gallery-img:hover img { transform: scale(1.06); }
+    .gallery-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(6,6,6,0);
+      transition: background 0.3s;
+    }
+    .gallery-img:hover::after { background: rgba(6,6,6,0.20); }
+    .gallery-img-zoom {
+      position: absolute; bottom: 16px; right: 18px; z-index: 2;
+      font-family: var(--font-b); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow);
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+    .gallery-img:hover .gallery-img-zoom { opacity: 1; transform: translateY(0); }
+
+    /* ═══ LIGHTBOX ═══════════════════════════════════════════ */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(4,4,4,0.97);
+      display: flex; flex-direction: column;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+
+    .lb-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 32px; flex-shrink: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .lb-section-name {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--yellow);
+    }
+    .lb-right { display: flex; align-items: center; gap: 24px; }
+    .lb-count {
+      font-family: var(--font-d); font-size: 14px; font-style: italic;
+      color: var(--muted);
+    }
+    .lb-close {
+      width: 44px; height: 44px; background: none;
+      border: 1px solid rgba(255,255,255,0.15); cursor: pointer;
+      color: var(--sand); display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .lb-close:hover { background: var(--yellow); color: var(--onyx); border-color: var(--yellow); }
+    .lb-close svg { width: 14px; height: 14px; }
+
+    .lb-stage {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      position: relative; padding: 24px 96px;
+      overflow: hidden;
+    }
+    .lb-img-wrap {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%;
+    }
+    .lb-img-wrap img {
+      max-width: 100%; max-height: 100%;
+      object-fit: contain; display: block;
+      transition: opacity 0.22s ease;
+    }
+    .lb-img-wrap img.fading { opacity: 0; }
+
+    .lb-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.14); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sand); transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .lb-arrow:hover { background: var(--yellow); color: var(--onyx); border-color: var(--yellow); }
+    .lb-arrow svg { width: 18px; height: 18px; }
+    .lb-prev { left: 24px; }
+    .lb-next { right: 24px; }
+
+    .lb-footer {
+      padding: 16px 32px; flex-shrink: 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: center;
+    }
+    .lb-thumbs {
+      display: flex; gap: 4px; max-width: 600px; overflow-x: auto; scrollbar-width: none;
+    }
+    .lb-thumbs::-webkit-scrollbar { display: none; }
+    .lb-thumb {
+      width: 52px; height: 36px; overflow: hidden; flex-shrink: 0;
+      cursor: pointer; opacity: 0.35;
+      transition: opacity 0.2s;
+      border: 1px solid transparent;
+    }
+    .lb-thumb.active { opacity: 1; border-color: var(--yellow); }
+    .lb-thumb:hover { opacity: 0.75; }
+    .lb-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ═══ FOOTER ════════════════════════════════════════════ */
+    .footer {
+      background: var(--onyx); border-top: 1px solid var(--border);
+      padding: 64px 64px 44px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 80px; margin-bottom: 56px;
+    }
+    .footer-logo img { height: 26px; width: auto; display: block; margin-bottom: 18px; }
+    .footer-tagline { font-size: 13px; font-weight: 300; line-height: 1.70; color: var(--muted); }
+    .footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .footer-col-hd {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 18px;
+    }
+    .footer-col-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-list a { font-size: 13px; font-weight: 300; color: var(--muted); transition: color 0.2s; }
+    .footer-col-list a:hover { color: var(--sand); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-legal { display: flex; gap: 20px; list-style: none; }
+    .footer-legal a { font-size: 12px; color: var(--muted); transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--sand); }
+    .footer-yellow-bar { height: 4px; background: var(--yellow); margin-top: 44px; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav class="nav" id="main-nav">
+    <a href="index.html" class="nav-logo">
+      <img src="brand_assets/Yukon__HORIZONTAL_INVERSE.png" alt="Yukon Construction">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="our-process.html">Our Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get in Touch</a>
+  </nav>
+
+  <!-- ══ ABOVE-FOLD WRAPPER ══ -->
+  <div class="proj-above-fold">
+
+    <!-- ══ HERO ══ -->
+    <section class="proj-hero">
+      <div class="proj-hero-bg" id="proj-hero-bg"></div>
+      <div class="proj-hero-overlay"></div>
+      <div class="proj-hero-content">
+        <a href="projects.html" class="back-btn">
+          <span class="back-arrow"></span>
+          All Projects
+        </a>
+        <p class="proj-hero-label" id="proj-type"></p>
+        <h1 class="proj-hero-title" id="proj-title"></h1>
+        <p class="proj-hero-community" id="proj-community"></p>
+      </div>
+    </section>
+
+    <!-- ══ SPECS BAR ══ -->
+    <div class="proj-specs">
+      <div class="proj-spec-item">
+        <p class="proj-spec-label">Architect</p>
+        <p class="proj-spec-val" id="spec-architect"></p>
+      </div>
+      <div class="proj-spec-item">
+        <p class="proj-spec-label">Size</p>
+        <p class="proj-spec-val" id="spec-size"></p>
+      </div>
+      <div class="proj-spec-item">
+        <p class="proj-spec-label">Interior Design</p>
+        <p class="proj-spec-val" id="spec-designer"></p>
+      </div>
+      <div class="proj-spec-item">
+        <p class="proj-spec-label">Community</p>
+        <p class="proj-spec-val" id="spec-community"></p>
+      </div>
+      <div class="proj-spec-item">
+        <p class="proj-spec-label">Year Completed</p>
+        <p class="proj-spec-val" id="spec-year"></p>
+      </div>
+    </div>
+
+    <!-- ══ DESCRIPTION ══ -->
+    <div class="proj-description">
+      <div class="proj-desc-inner">
+        <p class="proj-desc-heading">Project Overview</p>
+        <p class="proj-desc-text" id="proj-desc"></p>
+      </div>
+      <div class="scroll-hint">
+        <span class="scroll-hint-label">Scroll</span>
+        <div class="scroll-hint-line"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══ GALLERY ══ -->
+  <section class="proj-gallery">
+    <div class="gallery-section" id="section-exteriors">
+      <div class="gallery-section-header">
+        <h2 class="gallery-section-title">Exteriors</h2>
+        <div class="gallery-section-rule"></div>
+      </div>
+      <div class="gallery-grid" id="grid-exteriors"></div>
+    </div>
+    <div class="gallery-section" id="section-interiors">
+      <div class="gallery-section-header">
+        <h2 class="gallery-section-title">Interiors</h2>
+        <div class="gallery-section-rule"></div>
+      </div>
+      <div class="gallery-grid" id="grid-interiors"></div>
+    </div>
+    <div class="gallery-section" id="section-specialties">
+      <div class="gallery-section-header">
+        <h2 class="gallery-section-title">Specialties</h2>
+        <div class="gallery-section-rule"></div>
+      </div>
+      <div class="gallery-grid" id="grid-specialties"></div>
+    </div>
+  </section>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-header">
+      <span class="lb-section-name" id="lb-section"></span>
+      <div class="lb-right">
+        <span class="lb-count" id="lb-count"></span>
+        <button class="lb-close" id="lb-close" aria-label="Close">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M1 1l12 12M13 1L1 13"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <button class="lb-arrow lb-prev" id="lb-prev" aria-label="Previous">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M11 3L5 9l6 6"/>
+        </svg>
+      </button>
+      <div class="lb-img-wrap">
+        <img src="" alt="" id="lb-img">
+      </div>
+      <button class="lb-arrow lb-next" id="lb-next" aria-label="Next">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M7 3l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lb-footer">
+      <div class="lb-thumbs" id="lb-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="brand_assets/Yukon__HORIZONTAL_WHITE.png" alt="Yukon Construction">
+        </div>
+        <p class="footer-tagline">Building unparalleled mountain luxury — one home at a time.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-col-hd">Services</p>
+          <ul class="footer-col-list">
+            <li><a href="index.html#services">Custom Homes</a></li>
+            <li><a href="index.html#services">Distinctive Remodels</a></li>
+            <li><a href="index.html#services">Spec Homes</a></li>
+            <li><a href="index.html#services">Fractional Ownership</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Company</p>
+          <ul class="footer-col-list">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Team</a></li>
+            <li><a href="#">Our Process</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Portfolio</p>
+          <ul class="footer-col-list">
+            <li><a href="projects.html">All Projects</a></li>
+            <li><a href="projects.html">Custom Homes</a></li>
+            <li><a href="projects.html">Remodels</a></li>
+            <li><a href="projects.html">Communities</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Contact</p>
+          <ul class="footer-col-list">
+            <li><a href="index.html#contact">Get a Quote</a></li>
+            <li><a href="index.html#contact">Schedule a Call</a></li>
+            <li><a href="index.html#contact">Visit Our Office</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Yukon Construction. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-yellow-bar"></div>
+  </footer>
+
+  <script>
+    /* ─── PROJECT DATA ─────────────────────────────────────── */
+    const PROJECTS = {
+      'multigenerational-mountain-retreat': {
+        title: 'Multigenerational Mountain Retreat',
+        community: 'The Colony at White Pine Canyon — Park City, UT',
+        type: 'Custom Home',
+        description: 'Designed to bring generations together under one roof, this 17,000 sq ft ski-in / ski-out estate in The Colony at White Pine Canyon is among the most ambitious family residences Yukon has ever built. Completed in 2023 with architecture by Michael Upwall and interiors by Pam Smith Design, the home earns its name across every level — from a resort-caliber main floor to a fully independent lower level purpose-built for extended family.\n\nThe great room sets the tone: a soaring curved wood ceiling crowns an open plan where living, dining, and a dual-island kitchen flow together beneath panoramic windows facing the Canyons ski runs. A full spa wing, wine cellar, custom home theater, and fitness studio anchor the adults\' world, while dedicated bunk rooms and a themed kids\' playroom give younger generations their own. Below, a second kitchen, bar and game room, and six private suites form a home within a home — ensuring every family member has space to gather or retreat.',
+        architect: 'Michael Upwall',
+        size: '17,000 sq ft',
+        designer: 'Pam Smith Design',
+        year: '2023',
+        mainImage: 'projects/multigenerational-mountain-retreat/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/multigenerational-mountain-retreat/images/exteriors/01-entry-motor-court.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/02-pool-dusk.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/03-porte-cochere.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/04-aerial-valley.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/05-aerial-topdown.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/06-side-daytime.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/07-pool-patio-side.jpg',
+            'projects/multigenerational-mountain-retreat/images/exteriors/08-house-through-aspens.jpg',
+          ],
+          interiors: [
+            'projects/multigenerational-mountain-retreat/images/interiors/01-great-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/02-kitchen.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/03-master-bedroom.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/04-living-staircase.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/05-lower-family-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/06-kitchen-dining.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/07-dining-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/08-kitchen-island.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/09-primary-suite.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/10-guest-bedroom.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/11-sitting-room-views.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/12-lower-living-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/13-game-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/14-kids-bunk-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/15-kids-playroom.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/16-great-room-fireplace-close.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/17-great-room-wide.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/18-great-room-alternate.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/19-casual-seating-wine-wall.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/20-breakfast-nook.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/21-dining-toward-fireplace.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/22-kitchen-moose-mountain.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/23-kitchen-dual-islands.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/24-kitchen-range-angle.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/25-kitchen-canyons-view.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/26-kitchen-builtin-cabinetry.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/27-kitchen-detail.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/28-formal-dining-stone-walls.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/29-formal-dining-patio-view.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/30-primary-bedroom-alternate.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/31-primary-suite-fireplace.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/32-primary-sitting-area.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/33-primary-suite-detail.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/34-home-office.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/35-service-area.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/36-guest-bedroom-fireplace.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/37-guest-bedroom-b.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/38-guest-bedroom-slope.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/39-guest-bedroom-c.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/40-bedroom-suite-a.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/41-bedroom-suite-b.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/42-bedroom-suite-c.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/43-lower-family-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/44-lower-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/45-lower-suite-a.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/46-lower-suite-b.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/47-lower-suite-c.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/48-lower-suite-d.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/49-lower-suite-e.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/50-lower-suite-f.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/51-lower-level-open-plan.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/52-lower-level-staircase.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/53-lower-level-bar-game.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/54-lower-level-kitchen.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/55-theater-entry.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/56-spa-room-b.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/57-bath-suite-b.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/58-kids-bunk-owl.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/59-kids-area-hall.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/60-kids-bunk-bugs.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/61-kids-room-playroom.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/62-architectural-detail.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/63-dining-area.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/64-round-dining.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/65-formal-dining-antler.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/66-interior-a.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/67-interior-b.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/68-interior-c.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/69-interior-d.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/70-interior-e.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/71-interior-f.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/72-interior-g.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/73-interior-h.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/74-interior-i.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/75-interior-j.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/76-interior-k.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/77-interior-l.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/78-interior-m.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/79-interior-n.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/80-interior-o.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/81-interior-p.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/82-interior-q.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/83-interior-r.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/84-interior-s.jpg',
+            'projects/multigenerational-mountain-retreat/images/interiors/85-interior-t.jpg',
+          ],
+          specialties: [
+            'projects/multigenerational-mountain-retreat/images/specialties/01-floating-staircase.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/02-curved-columns-fireplace.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/03-bar-butlers-pantry.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/04-primary-bath.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/05-ski-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/06-gear-coat-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/07-spa-reception.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/08-fitness-yoga-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/09-wine-cellar.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/10-kitchen-range-cabinetry.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/11-wolf-range-backsplash.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/12-entry-basket-sculpture.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/13-primary-bath-dual-vanity.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/14-soaking-tub-forest-view.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/15-primary-dressing-vanity.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/16-home-office-shelving.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/17-powder-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/18-coffee-station-pantry.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/19-laundry-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/20-laundry-quad-machines.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/21-guest-bath-marble.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/22-guest-bath-ski-art.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/23-theater-from-screen.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/24-theater-from-projector.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/25-theater-candy-wall.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/26-spa-massage-onyx.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/27-second-laundry.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/28-lower-powder-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/29-guest-bath-gray-stone.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/30-third-powder-room.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/31-kids-bath.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/32-staircase-treads-detail.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/33-fireplace-birch-logs.jpg',
+            'projects/multigenerational-mountain-retreat/images/specialties/34-dining-china-cabinet.jpg',
+          ],
+        }
+      },
+      'deer-crest-lake-view-retreat': {
+        title: 'Deer Crest Lake View Retreat',
+        community: 'Deer Crest — Park City, UT',
+        type: 'Remodel',
+        description: 'A complete remodel of this Deer Crest estate elevated every space — from the great room with its floor-to-ceiling windows framing panoramic views of the Jordanelle Reservoir, to a fully appointed lower level built for year-round entertaining. Natural stone, warm wood, and a transitional design sensibility give the home a timeless mountain character that feels at once refined and relaxed.\n\nThe scope of the remodel extended across all levels: updated kitchen and dining areas open to sweeping reservoir views, a loft seating perch above the main living space, and a lower level anchored by a recreation room, home theater, wet bar, and a custom soda fountain — making this home as much a family retreat as it is an entertainer\'s dream.',
+        size: '',
+        year: '',
+        mainImage: 'projects/deer-crest-lake-view-retreat/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/deer-crest-lake-view-retreat/images/exteriors/01-exterior-night.jpg',
+            'projects/deer-crest-lake-view-retreat/images/exteriors/02-exterior-day.jpg',
+            'projects/deer-crest-lake-view-retreat/images/exteriors/03-deck.jpg',
+          ],
+          interiors: [
+            'projects/deer-crest-lake-view-retreat/images/interiors/01-living-room.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/02-living-alt.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/03-dining.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/04-kitchen.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/05-family-room.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/06-bedroom.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/07-bedroom-windows.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/08-guest-room.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/09-sitting-area.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/10-loft.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/11-loft-seating.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/12-rec-room-pool-table.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/13-rec-room.jpg',
+            'projects/deer-crest-lake-view-retreat/images/interiors/14-home-office.jpg',
+          ],
+          specialties: [
+            'projects/deer-crest-lake-view-retreat/images/specialties/01-primary-bath.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/02-guest-bath.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/03-kitchen-range.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/04-soda-bar.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/05-soda-fountain.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/06-wet-bar.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/07-steam-room.jpg',
+            'projects/deer-crest-lake-view-retreat/images/specialties/08-theater.jpg',
+          ],
+        }
+      },
+      '508-main-upscale-remodel': {
+        title: 'Upscale Main Street Remodel',
+        community: 'Old Town — Park City, UT',
+        type: 'Remodel',
+        description: 'Down to the smallest detail, Yukon\'s collaboration with one of the country\'s top design firms brings a whole new upscale dining experience to Main Street Park City. Rebuilt after the Great Fire of 1898, this historic landmark was due for a contemporary refresh.\n\nYukon worked with the New York-based Rockwell Group to complete a full exterior and interior commercial remodel of this long-time Main Street establishment. We carefully remodeled the historic exterior to maintain the building\'s downtown Park City vibe and completely overhauled the interior to create a contemporary, state-of-the-art restaurant design. Since the restaurant\'s remodeling, 508 Main has hosted countless celebrity parties and fine dining affairs.',
+        architect: 'Yukon Construction',
+        designer: 'Rockwell Group',
+        size: '',
+        year: '',
+        mainImage: 'projects/508-main-upscale-remodel/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/508-main-upscale-remodel/images/exteriors/01-exterior-front.jpg',
+            'projects/508-main-upscale-remodel/images/exteriors/02-exterior-corner.jpg',
+            'projects/508-main-upscale-remodel/images/exteriors/03-exterior-length.jpg',
+            'projects/508-main-upscale-remodel/images/exteriors/04-exterior-back.jpg',
+            'projects/508-main-upscale-remodel/images/exteriors/05-aerial.jpg',
+          ],
+          interiors: [
+            'projects/508-main-upscale-remodel/images/interiors/01-interior.jpg',
+            'projects/508-main-upscale-remodel/images/interiors/02-private-dining.jpg',
+            'projects/508-main-upscale-remodel/images/interiors/03-stairs-hostess.jpg',
+            'projects/508-main-upscale-remodel/images/interiors/04-stairs.jpg',
+          ],
+        }
+      },
+      'treasure-hill-hideaways': {
+        title: 'Treasure Hill Hideaways',
+        community: 'Old Town — Park City, UT',
+        type: 'Custom Home',
+        description: 'One of Yukon\'s most unique builds in Park City, this project included creating access to a premier ski-in ski-out lot above Old Town Park City. Built simultaneously in 2012, these 11,000 square-foot rustic mountain homes are nestled into the face of Treasure Hill and separated from the homes below by a Park City Mountain ski run. To provide access and connect these two homes to an existing residential street required some creative thinking, precise engineering, and an extensive permitting process that resulted in the construction of a vehicular tunnel under the existing ski run.\n\nSingular in architecture yet complimentary in classic rustic mountain home design, each of these homes feature six bedrooms, gourmet kitchens, and impeccable woodworking throughout. Heated driveways, courtyards, and decks keep both homes\' exterior areas free of snow and ice, and large picture windows overlooking Old Town provide breathtaking views of historic Main Street and the entire Park City basin.',
+        architect: 'Kevin King Designs',
+        designer: 'Rockwell Group',
+        size: '11,000 sq ft per home',
+        year: '2012',
+        mainImage: 'projects/treasure-hill-hideaways/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/treasure-hill-hideaways/images/exteriors/01-aerial.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/02-exterior-main.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/03-exterior.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/04-exterior-alt.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/05-front.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/06-exterior-portrait.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/07-exterior-wide.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/08-exterior-stairs.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/09-treasure-hill-panoramic.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/10-ski-run.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/11-view.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/12-rotunda-tower.jpg',
+            'projects/treasure-hill-hideaways/images/exteriors/13-exterior-dusk.jpg',
+          ],
+          interiors: [
+            'projects/treasure-hill-hideaways/images/interiors/01-dining.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/02-living-fireplace.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/03-hallway.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/04-kitchen.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/05-kitchen-alt.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/06-kitchen-2.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/07-kitchen-detail.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/08-living-room.jpg',
+            'projects/treasure-hill-hideaways/images/interiors/10-bedroom.jpg',
+          ],
+          specialties: [
+            'projects/treasure-hill-hideaways/images/specialties/01-bed-bath.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/02-bathroom.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/03-tub-shower.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/04-sink-detail.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/05-chandelier.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/06-hearth.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/07-fireplace.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/08-wood-fireplace.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/09-woodwork.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/10-elevator.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/12-sauna.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/13-theater.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/14-access-tunnel.jpg',
+            'projects/treasure-hill-hideaways/images/specialties/15-vehicle-tunnel.jpg',
+          ],
+        }
+      },
+      'draper-modern-farmhouse': {
+        title: 'Draper Modern Farmhouse',
+        community: 'Draper, Utah',
+        type: 'Custom Home',
+        description: 'Where modern farmhouse architecture meets resort-level amenities, this 7,800 sq ft Draper residence designed by Beecher Walker Architecture delivers a home of rare contrast and refinement. Completed in 2024 with interiors by Yukon Construction, the home combines white painted brick, black steel windows, and natural stone with an interior palette that moves effortlessly from dramatic dark to luminous light.\n\nThe great room announces the home\'s ambitions immediately: a soaring cathedral ceiling with exposed wood beams arches over an open plan where dining, a chef\'s kitchen with a brass-trimmed black range hood, and a living room anchored by an antique-carved wood fireplace all flow together beneath dramatic crystal chandeliers. Outside, an outdoor kitchen with wood-fired pizza oven, a pool and cabana, stone outdoor fireplace, and a private spa wing — complete with massage room, steam room, and sauna — complete a residence built for living at its fullest.',
+        architect: 'Beecher Walker Architecture',
+        size: '7,800 sq ft',
+        designer: 'Yukon Construction',
+        year: '2024',
+        mainImage: 'projects/draper-modern-farmhouse/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/draper-modern-farmhouse/images/exteriors/01-front-elevation-dusk.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/02-front-elevation-garage.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/03-front-walkway-dusk.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/04-front-walkway-wide.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/05-entry-courtyard-dusk.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/06-front-door-fire-pits.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/07-entry-tower-windows.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/08-side-elevation.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/09-stone-chimney.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/10-garage-exterior.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/11-outdoor-fireplace.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/12-rear-pool-elevation.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/13-outdoor-kitchen.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/14-pool-house.jpg',
+            'projects/draper-modern-farmhouse/images/exteriors/15-pool-mountain-views.jpg',
+          ],
+          interiors: [
+            'projects/draper-modern-farmhouse/images/interiors/01-entry-foyer.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/02-entry-foyer-alt.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/03-foyer-staircase.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/04-foyer-staircase-portrait.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/05-great-room-wide.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/06-dining-kitchen-wide.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/07-dining-room.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/08-dining-staircase.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/09-dining-outdoor-view.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/10-kitchen-wide.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/11-kitchen-island.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/12-kitchen-island-alt.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/13-kitchen-loft.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/14-kitchen-loft-alt.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/15-kitchen-upper-cabinetry.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/16-living-room.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/17-living-room-alt.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/18-living-fireplace.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/19-living-fireplace-wide.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/20-living-chandelier.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/21-living-patio-view.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/22-primary-bedroom.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/23-primary-bedroom-sitting.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/24-primary-bedroom-fireplace.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/25-bar-game-room.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/26-game-room-pool-table.jpg',
+            'projects/draper-modern-farmhouse/images/interiors/27-media-room.jpg',
+          ],
+          specialties: [
+            'projects/draper-modern-farmhouse/images/specialties/01-fireplace-mantel.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/02-kitchen-range-detail.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/03-kitchen-hood-detail.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/04-kitchen-range-ovens.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/05-butlers-pantry.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/06-staircase.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/07-powder-room.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/08-bar-detail.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/09-massage-room.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/10-gym-spa.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/11-steam-sauna-doors.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/12-steam-room-onyx.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/13-sauna-interior.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/14-primary-bath.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/15-soaking-tub-fireplace.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/16-primary-bath-vanity.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/17-primary-bath-dressing.jpg',
+            'projects/draper-modern-farmhouse/images/specialties/18-primary-shower.jpg',
+          ],
+        }
+      },
+      'white-pine-mountain-modern': {
+        title: 'White Pine Mountain Modern',
+        community: 'The Colony at White Pine Canyon — Park City, UT',
+        type: 'Custom Home',
+        description: 'Clean. Sleek. Contemporary. This modern mountain home is all that and more. Featuring cutting-edge architecture and interior design, this modern masterpiece makes a statement in The Colony at White Pine Canyon.\n\nCustom built in 2019 by Yukon Construction, this ski-in / ski-out mountain retreat boasts panoramic views from its location inside Canyons at Park City Mountain. The gray stone, black steel, and wood exterior inspired the modern mountain interior design dominated by a black, white, and gray pallet punctuated by wood, steel, and glass elements. In addition to its six bedrooms with full baths, this contemporary mountain design brings the luxury resort experience home with full spa amenities – including a massage room, steam room, and dry sauna.',
+        architect: 'Michael Upwall',
+        size: '11,000 sq ft',
+        year: '',
+        mainImage: 'projects/white-pine-mountain-modern/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/white-pine-mountain-modern/images/exteriors/01-exterior-main.jpg',
+            'projects/white-pine-mountain-modern/images/exteriors/02-entrance.jpg',
+            'projects/white-pine-mountain-modern/images/exteriors/03-architecture.jpg',
+            'projects/white-pine-mountain-modern/images/exteriors/04-aerial.jpg',
+            'projects/white-pine-mountain-modern/images/exteriors/05-aerial-alt.jpg',
+            'projects/white-pine-mountain-modern/images/exteriors/06-landscaping.jpg',
+            'projects/white-pine-mountain-modern/images/exteriors/07-exterior-wide.jpg',
+          ],
+          interiors: [
+            'projects/white-pine-mountain-modern/images/interiors/01-living-room.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/02-living-stairs.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/03-kitchen-living.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/04-kitchen.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/05-range.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/06-dining.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/07-dining-room.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/08-fireplace.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/09-bedroom.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/10-bedroom-alt.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/11-bedroom-suite.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/12-bath.jpg',
+            'projects/white-pine-mountain-modern/images/interiors/13-bathroom-alt.jpg',
+          ],
+          specialties: [
+            'projects/white-pine-mountain-modern/images/specialties/01-spa.jpg',
+            'projects/white-pine-mountain-modern/images/specialties/02-theater.jpg',
+          ],
+        }
+      },
+      'ridgeline': {
+        title: 'The Ridgeline Retreat',
+        community: 'Telluride, CO',
+        type: 'Custom Home',
+        description: 'A commanding mountain residence perched above the valley floor, designed to frame the dramatic San Juan peaks through floor-to-ceiling glass. Structural steel and native stone create a home that is both monumental and intimate — anchored to the ridge yet open to the vast alpine sky. Every element was chosen to withstand the challenges of high-altitude construction while achieving the refined aesthetic the clients envisioned from the beginning.',
+        architect: 'Studio Landmark',
+        size: '6,200 sq ft',
+        designer: 'Meridian Interiors',
+        year: '2023',
+        mainImage: 'https://picsum.photos/seed/proj-mountain-modern/1920/1080',
+        gallery: {
+          exteriors: [
+            'https://picsum.photos/seed/rr-e0/1600/700',
+            'https://picsum.photos/seed/rr-e1/800/600',
+            'https://picsum.photos/seed/rr-e2/800/600',
+            'https://picsum.photos/seed/rr-e3/800/600',
+            'https://picsum.photos/seed/rr-e4/800/600',
+            'https://picsum.photos/seed/rr-e5/800/600',
+            'https://picsum.photos/seed/rr-e6/800/600',
+          ],
+          interiors: [
+            'https://picsum.photos/seed/rr-i0/1600/700',
+            'https://picsum.photos/seed/rr-i1/800/600',
+            'https://picsum.photos/seed/rr-i2/800/600',
+            'https://picsum.photos/seed/rr-i3/800/600',
+            'https://picsum.photos/seed/rr-i4/800/600',
+            'https://picsum.photos/seed/rr-i5/800/600',
+            'https://picsum.photos/seed/rr-i6/800/600',
+          ],
+          specialties: [
+            'https://picsum.photos/seed/rr-s0/1600/700',
+            'https://picsum.photos/seed/rr-s1/800/600',
+            'https://picsum.photos/seed/rr-s2/800/600',
+            'https://picsum.photos/seed/rr-s3/800/600',
+          ],
+        }
+      },
+      'timber-stone': {
+        title: 'Timber & Stone Estate',
+        community: 'Park City, UT',
+        type: 'Custom Home',
+        description: 'A masterful blending of hand-hewn timber and native quartzite, this estate commands a private ridge overlooking the Wasatch Mountains with views spanning three distinct ranges. The home was designed around a central great hall with a 28-foot ceiling — a gathering space that feels simultaneously grand and deeply warm. Four guest suites, a home theater, and a dedicated ski preparation room were woven seamlessly into the plan without sacrificing the spatial clarity that defines the home.',
+        architect: 'Alpine Architecture Group',
+        size: '8,400 sq ft',
+        designer: 'High Alpine Design',
+        year: '2022',
+        mainImage: 'https://picsum.photos/seed/proj-timber-stone/1920/1080',
+        gallery: {
+          exteriors: [
+            'https://picsum.photos/seed/ts-e0/1600/700',
+            'https://picsum.photos/seed/ts-e1/800/600',
+            'https://picsum.photos/seed/ts-e2/800/600',
+            'https://picsum.photos/seed/ts-e3/800/600',
+            'https://picsum.photos/seed/ts-e4/800/600',
+            'https://picsum.photos/seed/ts-e5/800/600',
+            'https://picsum.photos/seed/ts-e6/800/600',
+          ],
+          interiors: [
+            'https://picsum.photos/seed/ts-i0/1600/700',
+            'https://picsum.photos/seed/ts-i1/800/600',
+            'https://picsum.photos/seed/ts-i2/800/600',
+            'https://picsum.photos/seed/ts-i3/800/600',
+            'https://picsum.photos/seed/ts-i4/800/600',
+            'https://picsum.photos/seed/ts-i5/800/600',
+            'https://picsum.photos/seed/ts-i6/800/600',
+          ],
+          specialties: [
+            'https://picsum.photos/seed/ts-s0/1600/700',
+            'https://picsum.photos/seed/ts-s1/800/600',
+            'https://picsum.photos/seed/ts-s2/800/600',
+            'https://picsum.photos/seed/ts-s3/800/600',
+          ],
+        }
+      },
+      'alpine-glass': {
+        title: 'Alpine Glass House',
+        community: 'Aspen, CO',
+        type: 'Custom Home',
+        description: 'An architecturally transparent home that dissolves the boundary between interior space and the surrounding landscape. Three stories of structural glass rise to capture Aspen Mountain on one side and the Elk Range on the other. The interiors — entirely in white oak, limestone, and polished concrete — vanish behind the mountain panorama that becomes the defining feature of every room.',
+        architect: 'Transparency Studio',
+        size: '5,100 sq ft',
+        designer: 'White Mountain Interiors',
+        year: '2023',
+        mainImage: 'https://picsum.photos/seed/proj-alpine-glass/1920/1080',
+        gallery: {
+          exteriors: [
+            'https://picsum.photos/seed/ag-e0/1600/700',
+            'https://picsum.photos/seed/ag-e1/800/600',
+            'https://picsum.photos/seed/ag-e2/800/600',
+            'https://picsum.photos/seed/ag-e3/800/600',
+            'https://picsum.photos/seed/ag-e4/800/600',
+            'https://picsum.photos/seed/ag-e5/800/600',
+            'https://picsum.photos/seed/ag-e6/800/600',
+          ],
+          interiors: [
+            'https://picsum.photos/seed/ag-i0/1600/700',
+            'https://picsum.photos/seed/ag-i1/800/600',
+            'https://picsum.photos/seed/ag-i2/800/600',
+            'https://picsum.photos/seed/ag-i3/800/600',
+            'https://picsum.photos/seed/ag-i4/800/600',
+            'https://picsum.photos/seed/ag-i5/800/600',
+            'https://picsum.photos/seed/ag-i6/800/600',
+          ],
+          specialties: [
+            'https://picsum.photos/seed/ag-s0/1600/700',
+            'https://picsum.photos/seed/ag-s1/800/600',
+            'https://picsum.photos/seed/ag-s2/800/600',
+            'https://picsum.photos/seed/ag-s3/800/600',
+          ],
+        }
+      },
+      'pine-ridge': {
+        title: 'Pine Ridge Compound',
+        community: 'Big Sky, MT',
+        type: 'Custom Home',
+        description: 'A multi-structure compound set deep in the Montana wilderness, designed for multigenerational living and seasonal retreat. The main lodge connects to three guest cabins via a covered walkway, creating a village-like arrangement that allows total privacy without physical separation. Reclaimed timber from a 19th-century grain barn gives the compound its sense of permanence and rootedness.',
+        architect: 'Wilderness Architects',
+        size: '9,800 sq ft',
+        designer: 'Rocky Mountain Design Co.',
+        year: '2021',
+        mainImage: 'https://picsum.photos/seed/proj-pine-ridge/1920/1080',
+        gallery: {
+          exteriors: [
+            'https://picsum.photos/seed/pr-e0/1600/700',
+            'https://picsum.photos/seed/pr-e1/800/600',
+            'https://picsum.photos/seed/pr-e2/800/600',
+            'https://picsum.photos/seed/pr-e3/800/600',
+            'https://picsum.photos/seed/pr-e4/800/600',
+            'https://picsum.photos/seed/pr-e5/800/600',
+            'https://picsum.photos/seed/pr-e6/800/600',
+          ],
+          interiors: [
+            'https://picsum.photos/seed/pr-i0/1600/700',
+            'https://picsum.photos/seed/pr-i1/800/600',
+            'https://picsum.photos/seed/pr-i2/800/600',
+            'https://picsum.photos/seed/pr-i3/800/600',
+            'https://picsum.photos/seed/pr-i4/800/600',
+            'https://picsum.photos/seed/pr-i5/800/600',
+            'https://picsum.photos/seed/pr-i6/800/600',
+          ],
+          specialties: [
+            'https://picsum.photos/seed/pr-s0/1600/700',
+            'https://picsum.photos/seed/pr-s1/800/600',
+            'https://picsum.photos/seed/pr-s2/800/600',
+            'https://picsum.photos/seed/pr-s3/800/600',
+          ],
+        }
+      },
+      'cliff-edge': {
+        title: 'Cliff Edge Residence',
+        community: 'Vail, CO',
+        type: 'Distinctive Remodel',
+        description: 'A complete structural transformation of a 1990s ski chalet into a contemporary mountain retreat. Every wall was taken to the studs, the roofline was raised by six feet, and an entirely new building envelope was constructed around the original foundation. What emerged is a residence that feels wholly new while preserving its dramatic cliff-side position and the mature landscape around it.',
+        architect: 'Peak Renovations',
+        size: '4,600 sq ft',
+        designer: 'Alpine Refresh Studio',
+        year: '2022',
+        mainImage: 'https://picsum.photos/seed/proj-cliff-edge/1920/1080',
+        gallery: {
+          exteriors: [
+            'https://picsum.photos/seed/ce-e0/1600/700',
+            'https://picsum.photos/seed/ce-e1/800/600',
+            'https://picsum.photos/seed/ce-e2/800/600',
+            'https://picsum.photos/seed/ce-e3/800/600',
+            'https://picsum.photos/seed/ce-e4/800/600',
+            'https://picsum.photos/seed/ce-e5/800/600',
+            'https://picsum.photos/seed/ce-e6/800/600',
+          ],
+          interiors: [
+            'https://picsum.photos/seed/ce-i0/1600/700',
+            'https://picsum.photos/seed/ce-i1/800/600',
+            'https://picsum.photos/seed/ce-i2/800/600',
+            'https://picsum.photos/seed/ce-i3/800/600',
+            'https://picsum.photos/seed/ce-i4/800/600',
+            'https://picsum.photos/seed/ce-i5/800/600',
+            'https://picsum.photos/seed/ce-i6/800/600',
+          ],
+          specialties: [
+            'https://picsum.photos/seed/ce-s0/1600/700',
+            'https://picsum.photos/seed/ce-s1/800/600',
+            'https://picsum.photos/seed/ce-s2/800/600',
+            'https://picsum.photos/seed/ce-s3/800/600',
+          ],
+        }
+      },
+      'creekside': {
+        title: 'Creekside Lodge',
+        community: 'Jackson, WY',
+        type: 'Fractional Ownership',
+        description: 'A fractional-ownership lodge positioned alongside a private stretch of Fish Creek, designed to provide exceptional mountain living across multiple ownership groups. The program demanded spaces that feel equally suited to intimate family gatherings and larger celebrations — a balance achieved through a series of connected rooms that open completely or close into private suites.',
+        architect: 'Valley Architecture',
+        size: '7,200 sq ft',
+        designer: 'Western Interior Design',
+        year: '2023',
+        mainImage: 'https://picsum.photos/seed/proj-creekside/1920/1080',
+        gallery: {
+          exteriors: [
+            'https://picsum.photos/seed/cl-e0/1600/700',
+            'https://picsum.photos/seed/cl-e1/800/600',
+            'https://picsum.photos/seed/cl-e2/800/600',
+            'https://picsum.photos/seed/cl-e3/800/600',
+            'https://picsum.photos/seed/cl-e4/800/600',
+            'https://picsum.photos/seed/cl-e5/800/600',
+            'https://picsum.photos/seed/cl-e6/800/600',
+          ],
+          interiors: [
+            'https://picsum.photos/seed/cl-i0/1600/700',
+            'https://picsum.photos/seed/cl-i1/800/600',
+            'https://picsum.photos/seed/cl-i2/800/600',
+            'https://picsum.photos/seed/cl-i3/800/600',
+            'https://picsum.photos/seed/cl-i4/800/600',
+            'https://picsum.photos/seed/cl-i5/800/600',
+            'https://picsum.photos/seed/cl-i6/800/600',
+          ],
+          specialties: [
+            'https://picsum.photos/seed/cl-s0/1600/700',
+            'https://picsum.photos/seed/cl-s1/800/600',
+            'https://picsum.photos/seed/cl-s2/800/600',
+            'https://picsum.photos/seed/cl-s3/800/600',
+          ],
+        }
+      },
+      'colony-mountain-transitional': {
+        title: 'Colony Mountain Transitional',
+        community: 'The Colony at White Pine Canyon — Park City, UT',
+        type: 'Custom Home',
+        description: 'Marrying the timeless appeal of rustic mountain homes with the easy elegance of classic modern design, this 2010 mountain transitional estate is the epitome of Park City luxury. A true ski-in/ski-out property nestled in a valley of aspens and evergreens in The Colony at White Pine Canyon, this home boasts unmatched panoramic views and year-round access to the largest mountain resort in America. Yukon\'s impeccable interior design and custom finishes showcase mountain luxury at its finest, from the state-of-the-art kitchen to the oversized theater and stage. The seamless elegance of the interior lap pool flows naturally to the outdoor hot tub and clean landscape architecture, featuring masterful stonework, manicured lawns, and heated driveways and decks. It\'s no wonder that this mountain transitional home was one of the top-selling properties in Park City history.',
+        architect: 'Michael Upwall',
+        size: '17,500 sq ft',
+        designer: '',
+        year: '',
+        mainImage: 'projects/colony-mountain-transitional/images/exteriors/12-exterior-dusk.jpg',
+        gallery: {
+          exteriors: [
+            'projects/colony-mountain-transitional/images/exteriors/01-aerial-topdown.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/02-aerial-front.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/03-facade-back.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/04-facade-entry-detail.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/05-entrance-porte-cochere.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/06-creek-water-feature.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/07-garage.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/08-porte-cochere-interior.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/09-mountain-view.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/10-home-back-pool-wing.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/11-exterior-winter.jpg',
+            'projects/colony-mountain-transitional/images/exteriors/12-exterior-dusk.jpg',
+          ],
+          interiors: [
+            'projects/colony-mountain-transitional/images/interiors/01-great-room-panoramic.jpg',
+            'projects/colony-mountain-transitional/images/interiors/02-living-room-fireplace.jpg',
+            'projects/colony-mountain-transitional/images/interiors/03-kitchen-island.jpg',
+            'projects/colony-mountain-transitional/images/interiors/04-kitchen-dining.jpg',
+            'projects/colony-mountain-transitional/images/interiors/05-primary-bedroom.jpg',
+            'projects/colony-mountain-transitional/images/interiors/06-bar.jpg',
+          ],
+          specialties: [
+            'projects/colony-mountain-transitional/images/specialties/01-indoor-lap-pool.jpg',
+            'projects/colony-mountain-transitional/images/specialties/02-indoor-pool-stairs.jpg',
+            'projects/colony-mountain-transitional/images/specialties/03-indoor-pool-full.jpg',
+            'projects/colony-mountain-transitional/images/specialties/04-game-room-pool-table.jpg',
+            'projects/colony-mountain-transitional/images/specialties/05-home-theater.jpg',
+            'projects/colony-mountain-transitional/images/specialties/06-theater-seating.jpg',
+            'projects/colony-mountain-transitional/images/specialties/07-indoor-pool-vertical.jpg',
+            'projects/colony-mountain-transitional/images/specialties/08-pool-interior.jpg',
+          ],
+        }
+      },
+      'victory-ranch-transitional': {
+        title: 'Victory Ranch Transitional',
+        community: 'Victory Ranch — Park City, UT',
+        type: 'Custom Home',
+        description: 'Set against the sweeping high-desert terrain of Victory Ranch, this 6,800-square-foot transitional mountain home strikes a precise balance between raw natural materials and refined contemporary living. Designed by architect Michael Upwall, the home\'s exterior presents a bold composition of stone masonry, dark-frame window walls, and angular cantilevered decks that frame panoramic views of the Uinta Mountains and surrounding ranch land.\n\nInside, an open great room anchors the main level, where a double-height ceiling, wide-plank hardwood floors, and a wall of glass blur the boundary between indoor comfort and mountain landscape. The kitchen is a study in understated elegance, with custom cabinetry, premium appliances, and a generous island positioned to take advantage of the views. Multiple living spaces — including a lower-level bar, den, and game room — give the home a natural ease for entertaining. Throughout, the detailing is clean and deliberate: stone fireplaces, floating staircases, and spa-caliber bathrooms with freestanding tubs and custom tile work reflect a commitment to craft at every level.',
+        architect: 'Michael Upwall',
+        size: '6,800 sq ft',
+        year: '',
+        mainImage: 'projects/victory-ranch-transitional/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/victory-ranch-transitional/images/exteriors/01-aerial.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/02-back.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/03-deck.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/04-deck-view.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/05-decks.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/06-exterior.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/07-front-1.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/08-front.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/09-window.jpg',
+            'projects/victory-ranch-transitional/images/exteriors/10-windows.jpg',
+          ],
+          interiors: [
+            'projects/victory-ranch-transitional/images/interiors/01-bar.jpg',
+            'projects/victory-ranch-transitional/images/interiors/02-basement.jpg',
+            'projects/victory-ranch-transitional/images/interiors/03-bedroom.jpg',
+            'projects/victory-ranch-transitional/images/interiors/04-bedroom-fireplace.jpg',
+            'projects/victory-ranch-transitional/images/interiors/05-den-bar.jpg',
+            'projects/victory-ranch-transitional/images/interiors/06-dining.jpg',
+            'projects/victory-ranch-transitional/images/interiors/07-dining-view.jpg',
+            'projects/victory-ranch-transitional/images/interiors/08-kitchen.jpg',
+            'projects/victory-ranch-transitional/images/interiors/09-kitchen-dining-living.jpg',
+            'projects/victory-ranch-transitional/images/interiors/10-living.jpg',
+            'projects/victory-ranch-transitional/images/interiors/11-living-stairs.jpg',
+            'projects/victory-ranch-transitional/images/interiors/12-second-floor-view.jpg',
+            'projects/victory-ranch-transitional/images/interiors/13-view.jpg',
+          ],
+          specialties: [
+            'projects/victory-ranch-transitional/images/specialties/01-bathroom.jpg',
+            'projects/victory-ranch-transitional/images/specialties/02-bathroom-window.jpg',
+            'projects/victory-ranch-transitional/images/specialties/03-counter.jpg',
+            'projects/victory-ranch-transitional/images/specialties/04-tub-shower.jpg',
+            'projects/victory-ranch-transitional/images/specialties/05-vanity.jpg',
+          ],
+        }
+      },
+      'ralph-lauren-inspired-ranch': {
+        title: 'Ralph Lauren Inspired Ranch',
+        community: 'The Preserve — Park City, UT',
+        type: 'Custom Home',
+        description: 'Nestled within the gated enclave of The Preserve in Park City, this 9,000-square-foot estate draws its design language from the timeless aesthetic of Ralph Lauren — a world where rugged American ranch heritage meets refined luxury. Yukon Construction served as both architect and builder for this deeply personal project, translating a client\'s vision into a home that feels at once rooted in the mountain landscape and polished to an exceptional standard.\n\nThe exterior presents a commanding French country ranch profile, with stone masonry, heavy timber accents, and a sprawling footprint that settles naturally into the hillside. A grand motor court and covered entry set the tone for what lies within. Inside, soaring exposed trusses define the great room, hand-crafted cabinetry fills the gourmet kitchen, and richly appointed bedrooms — each with its own fireplace — provide a sense of sanctuary. The lower level opens to a billiard room and full bar, while the outdoor living areas extend the home\'s warmth to a fire pit terrace and covered patio. Every detail, from the aged hardware to the custom millwork, was selected to reinforce the home\'s singular vision: the American West at its most refined.',
+        architect: 'Yukon Construction',
+        size: '9,000 sq ft',
+        year: '',
+        mainImage: 'projects/ralph-lauren-inspired-ranch/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/ralph-lauren-inspired-ranch/images/exteriors/01-exterior-front.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/exteriors/02-back.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/exteriors/03-exterior.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/exteriors/04-exterior-yard.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/exteriors/05-fire-pit.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/exteriors/06-patio.jpg',
+          ],
+          interiors: [
+            'projects/ralph-lauren-inspired-ranch/images/interiors/01-bedroom.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/interiors/02-bedroom-fireplace.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/interiors/03-dining.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/interiors/04-kitchen-dining.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/interiors/05-landing.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/interiors/06-master.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/interiors/07-pool-table.jpg',
+          ],
+          specialties: [
+            'projects/ralph-lauren-inspired-ranch/images/specialties/01-bathroom.jpg',
+            'projects/ralph-lauren-inspired-ranch/images/specialties/02-trusses.jpg',
+          ],
+        }
+      },
+      'promontory-modern-mecca': {
+        title: 'Promontory Modern Mecca',
+        community: 'Promontory — Park City, UT',
+        type: 'Spec Home',
+        description: 'A statement in pure contemporary design, this 8,500-square-foot spec home at Promontory in Park City is an architectural achievement that pushes the boundaries of mountain modern living. Designed by Michael Upwall and built by Yukon Construction, the home\'s bold exterior commands attention — a striking interplay of crisp white plaster, warm wood cladding, stone masonry, and frameless glass that opens expansively to the surrounding terrain.\n\nInside, an extraordinary floating staircase — oak treads suspended on black steel stringers behind frameless glass panels — anchors the central living space and becomes a sculptural focal point visible from every level. The great room is a study in volume and light, with soaring ceilings, walls of floor-to-ceiling black-frame windows, and wide-plank white oak floors that flow seamlessly through the open plan. The kitchen features a dramatic black island with a black granite waterfall countertop, flanked by custom dark cabinetry and a full marble slab backsplash. Thoughtfully curated amenities — a dedicated home office, piano room, wine cellar, full gym, billiard and bar area, and a master suite spa with a black glass shower enclosure and freestanding soaking tub — make this home as functional as it is stunning. Every surface, every fixture, and every detail was selected to create a cohesive, world-class contemporary experience.',
+        architect: 'Michael Upwall',
+        size: '8,500 sq ft',
+        year: '',
+        mainImage: 'projects/promontory-modern-mecca/images/main.jpg',
+        gallery: {
+          exteriors: [
+            'projects/promontory-modern-mecca/images/exteriors/01-exterior-aerial-side.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/02-aerial-1.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/03-aerial.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/04-back.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/05-entrance-front.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/06-entrance-garage.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/07-exterior.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/08-exterior-night.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/09-exterior-windows.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/10-patio.jpg',
+            'projects/promontory-modern-mecca/images/exteriors/11-exterior-night-garage.jpg',
+          ],
+          interiors: [
+            'projects/promontory-modern-mecca/images/interiors/01-staircase-entry.jpg',
+            'projects/promontory-modern-mecca/images/interiors/02-great-room-staircase.jpg',
+            'projects/promontory-modern-mecca/images/interiors/03-kitchen-island.jpg',
+            'projects/promontory-modern-mecca/images/interiors/04-kitchen-wide.jpg',
+            'projects/promontory-modern-mecca/images/interiors/05-kitchen-pantry.jpg',
+            'projects/promontory-modern-mecca/images/interiors/06-staircase-lower.jpg',
+            'projects/promontory-modern-mecca/images/interiors/07-upper-hallway.jpg',
+            'projects/promontory-modern-mecca/images/interiors/08-staircase-evening.jpg',
+            'projects/promontory-modern-mecca/images/interiors/09-great-room-evening.jpg',
+            'projects/promontory-modern-mecca/images/interiors/10-living-room-art.jpg',
+            'projects/promontory-modern-mecca/images/interiors/11-bedroom.jpg',
+            'projects/promontory-modern-mecca/images/interiors/12-dining-view.jpg',
+            'projects/promontory-modern-mecca/images/interiors/13-fireplace.jpg',
+            'projects/promontory-modern-mecca/images/interiors/14-interior-living.jpg',
+            'projects/promontory-modern-mecca/images/interiors/15-interior.jpg',
+            'projects/promontory-modern-mecca/images/interiors/16-piano-room.jpg',
+            'projects/promontory-modern-mecca/images/interiors/17-kitchen.jpg',
+            'projects/promontory-modern-mecca/images/interiors/18-kitchen-skylights.jpg',
+            'projects/promontory-modern-mecca/images/interiors/19-living-room.jpg',
+            'projects/promontory-modern-mecca/images/interiors/20-office.jpg',
+            'projects/promontory-modern-mecca/images/interiors/21-ovens-pantry.jpg',
+            'projects/promontory-modern-mecca/images/interiors/22-stairs.jpg',
+            'projects/promontory-modern-mecca/images/interiors/23-view.jpg',
+            'projects/promontory-modern-mecca/images/interiors/24-foyer-windows.jpg',
+          ],
+          specialties: [
+            'projects/promontory-modern-mecca/images/specialties/01-staircase-detail.jpg',
+            'projects/promontory-modern-mecca/images/specialties/02-master-bath-shower.jpg',
+            'projects/promontory-modern-mecca/images/specialties/03-bath-tub.jpg',
+            'projects/promontory-modern-mecca/images/specialties/04-bathroom.jpg',
+            'projects/promontory-modern-mecca/images/specialties/05-full-gym.jpg',
+            'projects/promontory-modern-mecca/images/specialties/06-gym.jpg',
+            'projects/promontory-modern-mecca/images/specialties/07-shower.jpg',
+            'projects/promontory-modern-mecca/images/specialties/08-game-room-bar.jpg',
+            'projects/promontory-modern-mecca/images/specialties/09-wine-cooler.jpg',
+          ],
+        }
+      },
+    };
+
+    /* ─── LOAD PROJECT ──────────────────────────────────────── */
+    const id = new URLSearchParams(window.location.search).get('id') || 'ridgeline';
+    const project = PROJECTS[id];
+    if (!project) { window.location.href = 'projects.html'; }
+
+    document.title = project.title + ' | Yukon Construction';
+
+    // Hero
+    const heroBg = document.getElementById('proj-hero-bg');
+    const heroImg = document.createElement('img');
+    heroImg.src = project.mainImage;
+    heroImg.alt = project.title;
+    heroBg.appendChild(heroImg);
+
+    document.getElementById('proj-type').textContent = project.type;
+    document.getElementById('proj-title').textContent = project.title;
+    document.getElementById('proj-community').textContent = project.community;
+
+    // Specs
+    document.getElementById('spec-architect').textContent = project.architect;
+    document.getElementById('spec-size').textContent = project.size;
+    document.getElementById('spec-designer').textContent = project.designer;
+    document.getElementById('spec-community').textContent = project.community;
+    document.getElementById('spec-year').textContent = project.year;
+
+    // Description
+    document.getElementById('proj-desc').textContent = project.description;
+
+    /* ─── GALLERY RENDERING ─────────────────────────────────── */
+    function buildGallery(gridId, images, sectionLabel) {
+      const grid = document.getElementById(gridId);
+      images.forEach((src, i) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'gallery-img';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = sectionLabel + ' ' + (i + 1);
+        img.loading = 'lazy';
+        const hint = document.createElement('span');
+        hint.className = 'gallery-img-zoom';
+        hint.textContent = 'Expand';
+        wrap.appendChild(img);
+        wrap.appendChild(hint);
+        wrap.addEventListener('click', () => openLightbox(images, i, sectionLabel));
+        grid.appendChild(wrap);
+      });
+    }
+
+    buildGallery('grid-exteriors',   project.gallery.exteriors,   'Exteriors');
+    buildGallery('grid-interiors',   project.gallery.interiors,   'Interiors');
+    buildGallery('grid-specialties', project.gallery.specialties, 'Specialties');
+
+    /* ─── LIGHTBOX ──────────────────────────────────────────── */
+    let lbImages = [];
+    let lbIndex  = 0;
+
+    function openLightbox(images, index, sectionName) {
+      lbImages = images;
+      lbIndex  = index;
+      document.getElementById('lb-section').textContent = sectionName;
+      buildThumbs();
+      setImage(index, false);
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function buildThumbs() {
+      const strip = document.getElementById('lb-thumbs');
+      strip.innerHTML = '';
+      lbImages.forEach((src, i) => {
+        const t = document.createElement('div');
+        t.className = 'lb-thumb' + (i === lbIndex ? ' active' : '');
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        t.appendChild(img);
+        t.addEventListener('click', () => setImage(i, true));
+        strip.appendChild(t);
+      });
+    }
+
+    function setImage(newIndex, animate) {
+      const img = document.getElementById('lb-img');
+      const go = () => {
+        lbIndex = (newIndex + lbImages.length) % lbImages.length;
+        img.src = lbImages[lbIndex];
+        document.getElementById('lb-count').textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+        document.querySelectorAll('.lb-thumb').forEach((t, i) => {
+          t.classList.toggle('active', i === lbIndex);
+        });
+        // Scroll active thumb into view
+        const activeThumb = document.querySelectorAll('.lb-thumb')[lbIndex];
+        if (activeThumb) activeThumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        if (animate) { img.classList.add('fading'); setTimeout(() => img.classList.remove('fading'), 220); }
+      };
+      if (animate) {
+        img.classList.add('fading');
+        setTimeout(go, 200);
+      } else {
+        go();
+      }
+    }
+
+    document.getElementById('lb-prev').addEventListener('click', () => setImage(lbIndex - 1, true));
+    document.getElementById('lb-next').addEventListener('click', () => setImage(lbIndex + 1, true));
+    document.getElementById('lb-close').addEventListener('click', closeLightbox);
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape')      closeLightbox();
+      if (e.key === 'ArrowLeft')   setImage(lbIndex - 1, true);
+      if (e.key === 'ArrowRight')  setImage(lbIndex + 1, true);
+    });
+
+    /* ─── NAV ON SCROLL ─────────────────────────────────────── */
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+  </script>
+</body>
+</html>

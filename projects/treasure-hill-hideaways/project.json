@@ -1,0 +1,70 @@
+{
+  "slug": "treasure-hill-hideaways",
+  "title": "Treasure Hill Hideaways",
+  "subtitle": "Twin ski-in/ski-out mountain estates above Old Town Park City",
+  "location": "Park City, Utah",
+  "community": "Old Town — Park City, Utah",
+  "architect": "Kevin King Designs",
+  "designer": "Rockwell Group",
+  "size": "11,000 sq ft per home",
+  "year": 2012,
+  "type": "Custom Home",
+  "status": "Completed",
+  "description": "One of Yukon's most unique builds in Park City, this project included creating access to a premier ski-in ski-out lot above Old Town Park City. Built simultaneously in 2012, these 11,000 square-foot rustic mountain homes are nestled into the face of Treasure Hill and separated from the homes below by a Park City Mountain ski run. To provide access and connect these two homes to an existing residential street required some creative thinking, precise engineering, and an extensive permitting process that resulted in the construction of a vehicular tunnel under the existing ski run.\n\nSingular in architecture yet complimentary in classic rustic mountain home design, each of these homes feature six bedrooms, gourmet kitchens, and impeccable woodworking throughout. Heated driveways, courtyards, and decks keep both homes' exterior areas free of snow and ice, and large picture windows overlooking Old Town provide breathtaking views of historic Main Street and the entire Park City basin.",
+  "highlights": [
+    "Architecture by Kevin King Designs | Interiors by Rockwell Group",
+    "Two 11,000 sq ft homes built simultaneously in 2012",
+    "Ski-in / ski-out access above Old Town Park City",
+    "Vehicular tunnel engineered beneath an active Park City Mountain ski run",
+    "Six bedrooms and gourmet kitchen in each home",
+    "Impeccable custom woodworking throughout",
+    "Heated driveways, courtyards, and decks",
+    "Panoramic views of historic Main Street and the Park City basin"
+  ],
+  "categories": ["exteriors", "interiors", "specialties"],
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-aerial.jpg", "caption": "Aerial view of both homes on Treasure Hill" },
+      { "file": "images/exteriors/02-exterior-main.jpg", "caption": "Main exterior elevation" },
+      { "file": "images/exteriors/03-exterior.jpg", "caption": "Exterior elevation" },
+      { "file": "images/exteriors/04-exterior-alt.jpg", "caption": "Exterior, alternate angle" },
+      { "file": "images/exteriors/05-front.jpg", "caption": "Front of home" },
+      { "file": "images/exteriors/06-exterior-portrait.jpg", "caption": "Exterior elevation" },
+      { "file": "images/exteriors/07-exterior-wide.jpg", "caption": "Wide exterior panoramic" },
+      { "file": "images/exteriors/08-exterior-stairs.jpg", "caption": "Exterior staircase and entry" },
+      { "file": "images/exteriors/09-treasure-hill-panoramic.jpg", "caption": "Treasure Hill panoramic" },
+      { "file": "images/exteriors/10-ski-run.jpg", "caption": "Adjacent Park City Mountain ski run" },
+      { "file": "images/exteriors/11-view.jpg", "caption": "View of Old Town Park City basin" },
+      { "file": "images/exteriors/12-rotunda-tower.jpg", "caption": "Round turret tower elevation with stone terracing" },
+      { "file": "images/exteriors/13-exterior-dusk.jpg", "caption": "Exterior at dusk with Old Town Park City views" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-dining.jpg", "caption": "Dining room" },
+      { "file": "images/interiors/02-living-fireplace.jpg", "caption": "Living room with stone fireplace" },
+      { "file": "images/interiors/03-hallway.jpg", "caption": "Hallway with custom woodwork" },
+      { "file": "images/interiors/04-kitchen.jpg", "caption": "Gourmet kitchen" },
+      { "file": "images/interiors/05-kitchen-alt.jpg", "caption": "Kitchen, alternate view" },
+      { "file": "images/interiors/06-kitchen-2.jpg", "caption": "Kitchen detail" },
+      { "file": "images/interiors/07-kitchen-detail.jpg", "caption": "Kitchen cabinetry detail" },
+      { "file": "images/interiors/08-living-room.jpg", "caption": "Living room with Park City views" },
+      { "file": "images/interiors/10-bedroom.jpg", "caption": "Bedroom suite" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-bed-bath.jpg", "caption": "Bedroom and bath suite" },
+      { "file": "images/specialties/02-bathroom.jpg", "caption": "Bathroom" },
+      { "file": "images/specialties/03-tub-shower.jpg", "caption": "Soaking tub, sink, and shower" },
+      { "file": "images/specialties/04-sink-detail.jpg", "caption": "Sink detail" },
+      { "file": "images/specialties/05-chandelier.jpg", "caption": "Custom chandelier" },
+      { "file": "images/specialties/06-hearth.jpg", "caption": "Hearth detail" },
+      { "file": "images/specialties/07-fireplace.jpg", "caption": "Stone fireplace" },
+      { "file": "images/specialties/08-wood-fireplace.jpg", "caption": "Wood-burning fireplace" },
+      { "file": "images/specialties/09-woodwork.jpg", "caption": "Custom woodwork and millwork" },
+      { "file": "images/specialties/10-elevator.jpg", "caption": "Private elevator" },
+      { "file": "images/specialties/12-sauna.jpg", "caption": "Sauna" },
+      { "file": "images/specialties/13-theater.jpg", "caption": "Home theater" },
+      { "file": "images/specialties/14-access-tunnel.jpg", "caption": "Vehicular access tunnel interior" },
+      { "file": "images/specialties/15-vehicle-tunnel.jpg", "caption": "Tunnel entrance — engineered beneath the ski run" }
+    ]
+  }
+}

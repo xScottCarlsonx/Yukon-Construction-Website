@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multigenerational Mountain Retreat | Yukon Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ═══ TOKENS ═══════════════════════════════════════════ */
+    :root {
+      --yellow:   #F2C53D;
+      --yellow-dk:#C49B1E;
+      --graphite: #2B2B2B;
+      --carbon:   #141414;
+      --onyx:     #0C0C0C;
+      --silver:   #B8B5AE;
+      --sand:     #EAE6DC;
+      --sand-lt:  #F2EEE6;
+      --muted:    #8A8580;
+      --white:    #FFFFFF;
+      --border:   rgba(255,255,255,0.10);
+      --font-d:   "Playfair Display", Georgia, serif;
+      --font-b:   "Montserrat", -apple-system, sans-serif;
+      --h:        72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body, html { width: 100vw; overflow-x: hidden; background: var(--onyx); }
+    body { font-family: var(--font-b); color: var(--sand); font-size: 16px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══ UTILITY ══════════════════════════════════════════ */
+    .label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow);
+    }
+    .btn-y {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 14px 30px;
+      transition: opacity 0.2s;
+    }
+    .btn-y:hover { opacity: 0.88; }
+    .btn-ghost {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 400; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sand);
+      border: 1px solid rgba(234,230,220,0.38); padding: 14px 30px;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sand); }
+
+    /* ═══ NAV ═══════════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      height: var(--h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10,10,10,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo img { height: 58px; width: auto; display: block; }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+      color: rgba(234,230,220,0.68); transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); }
+    .nav-cta {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 10px 22px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ═══ HERO ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative; height: 100vh; min-height: 680px; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.04);
+      transition: transform 6s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .hero-bg.loaded img { transform: scale(1); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.65) 0%, rgba(8,8,8,0.15) 70%, rgba(8,8,8,0.05) 100%),
+        linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.40) 30%, rgba(8,8,8,0) 60%);
+    }
+    .hero-content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 64px 72px;
+    }
+    .hero-back {
+      position: absolute; top: calc(var(--h) + 24px); left: 64px;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(234,230,220,0.55);
+      transition: color 0.2s;
+    }
+    .hero-back:hover { color: var(--sand); }
+    .hero-back svg { width: 16px; height: 16px; }
+    .hero-community {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 14px;
+    }
+    .hero-h1 {
+      font-family: var(--font-d); font-size: clamp(38px, 5vw, 72px);
+      font-weight: 500; line-height: 1.04; letter-spacing: -0.02em;
+      color: var(--sand-lt); margin-bottom: 32px; max-width: 820px;
+    }
+    .hero-h1 em { font-style: italic; color: var(--silver); }
+    .hero-meta {
+      display: flex; gap: 0; border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 28px; max-width: 760px;
+    }
+    .hero-meta-item {
+      flex: 1; padding-right: 28px; margin-right: 28px;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .hero-meta-item:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+    .hero-meta-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .hero-meta-value {
+      font-size: 14px; font-weight: 400; color: var(--sand-lt);
+    }
+
+    /* ═══ BREADCRUMB / SCROLL CUE ═══════════════════════════ */
+    .scroll-cue {
+      position: absolute; bottom: 28px; right: 64px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      font-size: 10px; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(234,230,220,0.40);
+    }
+    .scroll-cue-line {
+      width: 1px; height: 40px; background: rgba(234,230,220,0.22);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 0.4; }
+      50% { transform: scaleY(0.4); opacity: 1; }
+    }
+
+    /* ═══ BRIEF SECTION ════════════════════════════════════ */
+    .brief {
+      background: var(--carbon); padding: 100px 64px;
+    }
+    .brief-inner {
+      display: grid; grid-template-columns: 380px 1fr; gap: 80px;
+      max-width: 1400px;
+    }
+    .brief-specs {}
+    .brief-specs .label { margin-bottom: 28px; display: block; }
+    .spec-row {
+      display: flex; flex-direction: column;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 0;
+    }
+    .spec-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .spec-key {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+    }
+    .spec-val {
+      font-size: 15px; font-weight: 400; color: var(--sand-lt);
+    }
+
+    .brief-body {}
+    .brief-title {
+      font-family: var(--font-d); font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 500; line-height: 1.12; color: var(--sand-lt);
+      margin-bottom: 28px;
+    }
+    .brief-title em { font-style: italic; color: var(--silver); }
+    .brief-desc {
+      font-size: 15px; font-weight: 300; line-height: 1.88;
+      color: rgba(234,230,220,0.70); margin-bottom: 48px;
+    }
+    .brief-desc p + p { margin-top: 20px; }
+    .brief-highlights-label {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 20px;
+    }
+    .brief-highlights {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      list-style: none;
+    }
+    .brief-highlights li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 0; border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 13px; font-weight: 300; line-height: 1.55;
+      color: rgba(234,230,220,0.72);
+    }
+    .brief-highlights li::before {
+      content: ''; display: block; flex-shrink: 0;
+      width: 4px; height: 4px; background: var(--yellow);
+      border-radius: 50%; margin-top: 6px;
+    }
+
+    /* ═══ GALLERY SECTION ══════════════════════════════════ */
+    .gallery { background: var(--onyx); padding: 100px 0 0; }
+    .gallery-head { padding: 0 64px 48px; }
+    .gallery-head .label { margin-bottom: 14px; display: block; }
+    .gallery-title {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 42px);
+      font-weight: 500; color: var(--sand-lt);
+    }
+
+    /* Category tabs */
+    .gallery-tabs {
+      display: flex; gap: 0; padding: 0 64px;
+      border-bottom: 1px solid rgba(255,255,255,0.10);
+      margin-bottom: 0;
+    }
+    .gtab-btn {
+      font-family: var(--font-b); font-size: 13px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); background: transparent; border: none;
+      padding: 18px 0; margin-right: 40px; cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .gtab-btn:hover { color: var(--sand); }
+    .gtab-btn.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+    /* Gallery panel */
+    .gallery-panel { display: none; padding: 2px 0 0; }
+    .gallery-panel.active { display: block; }
+
+    /* Hero image at top of each panel */
+    .gallery-hero-img {
+      width: 100%; aspect-ratio: 16/7; overflow: hidden;
+      cursor: pointer; position: relative;
+    }
+    .gallery-hero-img img { transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .gallery-hero-img:hover img { transform: scale(1.03); }
+    .gallery-hero-img::after {
+      content: 'View'; position: absolute; bottom: 24px; right: 28px;
+      font-family: var(--font-b); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--yellow);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gallery-hero-img:hover::after { opacity: 1; }
+
+    /* Grid below */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+      padding-top: 2px;
+    }
+    .gallery-grid-item {
+      aspect-ratio: 4/3; overflow: hidden; cursor: pointer; position: relative;
+      background: var(--graphite);
+    }
+    .gallery-grid-item.wide { grid-column: span 2; aspect-ratio: 8/5; }
+    .gallery-grid-item img { transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .gallery-grid-item:hover img { transform: scale(1.06); }
+    .gallery-grid-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(8,8,8,0);
+      transition: background 0.3s;
+    }
+    .gallery-grid-item:hover::after { background: rgba(8,8,8,0.18); }
+    .gallery-item-caption {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      padding: 20px 18px 16px;
+      background: linear-gradient(to top, rgba(8,8,8,0.75), transparent);
+      font-size: 11px; font-weight: 400; color: rgba(234,230,220,0.80);
+      letter-spacing: 0.04em;
+      opacity: 0; transform: translateY(6px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .gallery-grid-item:hover .gallery-item-caption { opacity: 1; transform: translateY(0); }
+
+    /* ═══ LIGHTBOX ══════════════════════════════════════════ */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(8,8,8,0.96);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lb-img-wrap {
+      position: relative; max-width: 92vw; max-height: 88vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-img-wrap img {
+      max-width: 92vw; max-height: 85vh;
+      width: auto; height: auto;
+      object-fit: contain;
+    }
+    .lb-caption {
+      position: absolute; bottom: -36px; left: 0; right: 0; text-align: center;
+      font-size: 12px; font-weight: 300; color: var(--muted); letter-spacing: 0.06em;
+    }
+    .lb-close {
+      position: fixed; top: 28px; right: 36px;
+      width: 44px; height: 44px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(234,230,220,0.55); font-size: 28px; font-weight: 300;
+      transition: color 0.2s;
+    }
+    .lb-close:hover { color: var(--white); }
+    .lb-counter {
+      position: fixed; top: 38px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px; font-weight: 400; letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .lb-nav {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 52px; height: 52px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(234,230,220,0.45); font-size: 22px;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .lb-nav:hover { color: var(--white); border-color: rgba(255,255,255,0.40); background: rgba(255,255,255,0.06); }
+    .lb-prev { left: 28px; }
+    .lb-next { right: 28px; }
+
+    /* ═══ CTA STRIP ════════════════════════════════════════ */
+    .cta-strip {
+      background: var(--carbon);
+      padding: 120px 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 48px; margin-top: 2px;
+    }
+    .cta-strip-label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 16px;
+    }
+    .cta-strip-h2 {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500; line-height: 1.12; color: var(--sand-lt);
+    }
+    .cta-strip-h2 em { font-style: italic; color: var(--silver); }
+    .cta-strip-actions { display: flex; gap: 16px; flex-shrink: 0; }
+
+    /* ═══ FOOTER ════════════════════════════════════════════ */
+    .footer {
+      background: var(--onyx); border-top: 1px solid var(--border);
+      padding: 64px 64px 44px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 80px; margin-bottom: 56px;
+    }
+    .footer-logo img { height: 26px; width: auto; display: block; margin-bottom: 18px; }
+    .footer-tagline { font-size: 13px; font-weight: 300; line-height: 1.70; color: var(--muted); }
+    .footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+    .footer-col-hd {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 18px;
+    }
+    .footer-col-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-list a { font-size: 13px; font-weight: 300; color: var(--muted); transition: color 0.2s; }
+    .footer-col-list a:hover { color: var(--sand); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-legal { display: flex; gap: 20px; list-style: none; }
+    .footer-legal a { font-size: 12px; color: var(--muted); transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--sand); }
+    .footer-yellow-bar { height: 4px; background: var(--yellow); margin-top: 44px; }
+
+    /* ═══ REVEAL ════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="../../index.html" class="nav-logo">
+      <img src="../../brand_assets/Yukon__HORIZONTAL_INVERSE.png" alt="Yukon Construction">
+    </a>
+    <ul class="nav-links">
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../../projects.html" class="active">Projects</a></li>
+      <li><a href="../../our-process.html">Our Process</a></li>
+      <li><a href="../../about.html">About</a></li>
+      <li><a href="../../contact.html">Contact</a></li>
+    </ul>
+    <a href="../../contact.html" class="nav-cta">Get in Touch</a>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" id="heroBg">
+      <img src="images/main.jpg" alt="Multigenerational Mountain Retreat">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <a href="../../projects.html" class="hero-back">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M10 3L5 8l5 5"/>
+        </svg>
+        All Projects
+      </a>
+      <p class="hero-community">The Colony at White Pine Canyon — Park City, Utah</p>
+      <h1 class="hero-h1">White Pine<br><em>Mountain Modern</em></h1>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <p class="hero-meta-label">Year Completed</p>
+          <p class="hero-meta-value">2023</p>
+        </div>
+        <div class="hero-meta-item">
+          <p class="hero-meta-label">Size</p>
+          <p class="hero-meta-value">17,000 sq ft</p>
+        </div>
+        <div class="hero-meta-item">
+          <p class="hero-meta-label">Architect</p>
+          <p class="hero-meta-value">Michael Upwall</p>
+        </div>
+        <div class="hero-meta-item">
+          <p class="hero-meta-label">Interior Design</p>
+          <p class="hero-meta-value">Pam Smith Design</p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue">
+      <div class="scroll-cue-line"></div>
+      Scroll
+    </div>
+  </section>
+
+
+  <!-- BRIEF -->
+  <section class="brief reveal">
+    <div class="brief-inner">
+
+      <div class="brief-specs">
+        <span class="label">Project Details</span>
+        <div class="spec-row">
+          <p class="spec-key">Community</p>
+          <p class="spec-val">The Colony at White Pine Canyon</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Location</p>
+          <p class="spec-val">Park City, Utah</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Project Type</p>
+          <p class="spec-val">Custom Home</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Size</p>
+          <p class="spec-val">17,000 sq ft</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Completed</p>
+          <p class="spec-val">2023</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Architect</p>
+          <p class="spec-val">Michael Upwall</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Interior Design</p>
+          <p class="spec-val">Pam Smith Design</p>
+        </div>
+        <div class="spec-row">
+          <p class="spec-key">Access</p>
+          <p class="spec-val">Ski-in / Ski-out</p>
+        </div>
+      </div>
+
+      <div class="brief-body">
+        <h2 class="brief-title">Clean. Sleek.<br><em>Contemporary.</em></h2>
+        <div class="brief-desc">
+          <p>This modern mountain home is all that and more. Featuring cutting-edge architecture and interior design, this modern masterpiece makes a statement in The Colony at White Pine Canyon.</p>
+          <p>Custom built in 2023 by Yukon Construction, this ski-in / ski-out mountain retreat boasts panoramic views from its location inside Canyons at Park City Mountain. The gray stone, black steel, and wood exterior inspired the modern mountain interior design dominated by a black, white, and gray palette punctuated by wood, steel, and glass elements.</p>
+          <p>In addition to its six bedrooms with full baths, this contemporary mountain design brings the luxury resort experience home with full spa amenities — including a massage room, steam room, and dry sauna.</p>
+        </div>
+        <p class="brief-highlights-label">Project Highlights</p>
+        <ul class="brief-highlights">
+          <li>Ski-in / ski-out access at Canyons, Park City Mountain</li>
+          <li>Outdoor pool, spa, and covered patio with fire feature</li>
+          <li>Full spa wing with fitness studio, massage room &amp; sauna</li>
+          <li>Dramatic floating staircase — steel, wood &amp; glass</li>
+          <li>Curved wood ceiling and column system in great room</li>
+          <li>Dedicated ski room, boot room, and gear storage</li>
+          <li>Bar and butler's pantry with custom millwork</li>
+          <li>Game room, kids playroom, and multiple gathering spaces</li>
+          <li>Six bedrooms each with private full bath</li>
+          <li>Architecture: Michael Upwall | Design: Pam Smith Design</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <div class="gallery-head reveal">
+      <span class="label">Project Gallery</span>
+      <h2 class="gallery-title">Explore the Home</h2>
+    </div>
+
+    <div class="gallery-tabs">
+      <button class="gtab-btn active" onclick="switchGallery('exteriors')">Exteriors</button>
+      <button class="gtab-btn" onclick="switchGallery('interiors')">Interiors</button>
+      <button class="gtab-btn" onclick="switchGallery('specialties')">Specialties</button>
+    </div>
+
+    <!-- EXTERIORS -->
+    <div class="gallery-panel active" id="gp-exteriors">
+      <div class="gallery-hero-img" onclick="openLightbox('exteriors', 0)">
+        <img src="images/exteriors/01-entry-motor-court.jpg" alt="Front entry and motor court at dusk">
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-grid-item wide" onclick="openLightbox('exteriors', 1)">
+          <img src="images/exteriors/02-pool-dusk.jpg" alt="Pool and spa at dusk">
+          <div class="gallery-item-caption">Pool and spa at dusk</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('exteriors', 2)">
+          <img src="images/exteriors/03-porte-cochere.jpg" alt="Covered porte-cochère entry">
+          <div class="gallery-item-caption">Covered porte-cochère entry</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('exteriors', 3)">
+          <img src="images/exteriors/04-aerial-valley.jpg" alt="Aerial view in White Pine Canyon">
+          <div class="gallery-item-caption">Aerial view in White Pine Canyon</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('exteriors', 4)">
+          <img src="images/exteriors/05-aerial-topdown.jpg" alt="Top-down aerial showing site plan">
+          <div class="gallery-item-caption">Top-down aerial</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('exteriors', 5)">
+          <img src="images/exteriors/06-side-daytime.jpg" alt="Side elevation, daytime">
+          <div class="gallery-item-caption">Side elevation, daytime</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('exteriors', 6)">
+          <img src="images/exteriors/07-pool-patio-side.jpg" alt="Pool, patio, and curved roofline at dusk">
+          <div class="gallery-item-caption">Pool and curved roofline at dusk</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('exteriors', 7)">
+          <img src="images/exteriors/08-house-through-aspens.jpg" alt="Evening view through aspen grove">
+          <div class="gallery-item-caption">Evening view through aspens</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERIORS -->
+    <div class="gallery-panel" id="gp-interiors">
+      <div class="gallery-hero-img" onclick="openLightbox('interiors', 0)">
+        <img src="images/interiors/01-great-room.jpg" alt="Great room with curved wood ceiling and panoramic windows">
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-grid-item wide" onclick="openLightbox('interiors', 1)">
+          <img src="images/interiors/02-kitchen.jpg" alt="Kitchen with marble island and wood cabinetry">
+          <div class="gallery-item-caption">Kitchen with marble island and wood cabinetry</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 2)">
+          <img src="images/interiors/03-master-bedroom.jpg" alt="Master bedroom with curved window wall">
+          <div class="gallery-item-caption">Master bedroom with curved window wall</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 3)">
+          <img src="images/interiors/04-living-staircase.jpg" alt="Living area and floating staircase">
+          <div class="gallery-item-caption">Living area and floating staircase</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 4)">
+          <img src="images/interiors/05-lower-family-room.jpg" alt="Lower level family room">
+          <div class="gallery-item-caption">Lower level family room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 5)">
+          <img src="images/interiors/06-kitchen-dining.jpg" alt="Kitchen and dining with curved columns">
+          <div class="gallery-item-caption">Kitchen and dining — curved columns</div>
+        </div>
+        <div class="gallery-grid-item wide" onclick="openLightbox('interiors', 6)">
+          <img src="images/interiors/07-dining-room.jpg" alt="Formal dining room with custom built-in cabinetry">
+          <div class="gallery-item-caption">Formal dining room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 7)">
+          <img src="images/interiors/08-kitchen-island.jpg" alt="Kitchen island with pendants and forest views">
+          <div class="gallery-item-caption">Kitchen island with forest views</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 8)">
+          <img src="images/interiors/09-primary-suite.jpg" alt="Primary suite with fireplace and ski slope views">
+          <div class="gallery-item-caption">Primary suite with ski slope views</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 9)">
+          <img src="images/interiors/10-guest-bedroom.jpg" alt="Guest bedroom suite">
+          <div class="gallery-item-caption">Guest bedroom suite</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 10)">
+          <img src="images/interiors/11-sitting-room-views.jpg" alt="Sitting room with telescope and mountain views">
+          <div class="gallery-item-caption">Sitting room with panoramic views</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 11)">
+          <img src="images/interiors/12-lower-living-room.jpg" alt="Lower level living room">
+          <div class="gallery-item-caption">Lower level living room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 12)">
+          <img src="images/interiors/13-game-room.jpg" alt="Game room with ping pong and foosball">
+          <div class="gallery-item-caption">Game room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 13)">
+          <img src="images/interiors/14-kids-bunk-room.jpg" alt="Kids bunk room">
+          <div class="gallery-item-caption">Kids bunk room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('interiors', 14)">
+          <img src="images/interiors/15-kids-playroom.jpg" alt="Kids playroom with ski slope views">
+          <div class="gallery-item-caption">Kids playroom</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPECIALTIES -->
+    <div class="gallery-panel" id="gp-specialties">
+      <div class="gallery-hero-img" onclick="openLightbox('specialties', 0)">
+        <img src="images/specialties/01-floating-staircase.jpg" alt="Floating staircase — wood, steel, glass">
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-grid-item wide" onclick="openLightbox('specialties', 1)">
+          <img src="images/specialties/02-curved-columns-fireplace.jpg" alt="Curved wood columns and stone fireplace">
+          <div class="gallery-item-caption">Curved wood columns and stone fireplace detail</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('specialties', 2)">
+          <img src="images/specialties/03-bar-butlers-pantry.jpg" alt="Bar and butler's pantry">
+          <div class="gallery-item-caption">Bar and butler's pantry</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('specialties', 3)">
+          <img src="images/specialties/04-primary-bath.jpg" alt="Primary bath with frameless glass shower">
+          <div class="gallery-item-caption">Primary bath — frameless glass shower</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('specialties', 4)">
+          <img src="images/specialties/05-ski-room.jpg" alt="Dedicated ski and boot storage room">
+          <div class="gallery-item-caption">Dedicated ski and boot room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('specialties', 5)">
+          <img src="images/specialties/06-gear-coat-room.jpg" alt="Ski gear and coat room">
+          <div class="gallery-item-caption">Ski gear and coat room</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('specialties', 6)">
+          <img src="images/specialties/07-spa-reception.jpg" alt="Spa reception and prep area">
+          <div class="gallery-item-caption">Spa reception and prep area</div>
+        </div>
+        <div class="gallery-grid-item" onclick="openLightbox('specialties', 7)">
+          <img src="images/specialties/08-fitness-yoga-room.jpg" alt="Fitness and yoga studio">
+          <div class="gallery-item-caption">Fitness and yoga studio with ski slope views</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- CTA STRIP -->
+  <section class="cta-strip">
+    <div>
+      <p class="cta-strip-label">Build With Yukon</p>
+      <h2 class="cta-strip-h2">Ready to create something<br><em>extraordinary?</em></h2>
+    </div>
+    <div class="cta-strip-actions">
+      <a href="../../contact.html" class="btn-y">Start Your Build</a>
+      <a href="../../projects.html" class="btn-ghost">View All Projects</a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="../../brand_assets/Yukon__HORIZONTAL_WHITE.png" alt="Yukon Construction">
+        </div>
+        <p class="footer-tagline">Building unparalleled mountain luxury — one home at a time.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-col-hd">Services</p>
+          <ul class="footer-col-list">
+            <li><a href="#">Custom Homes</a></li>
+            <li><a href="#">Distinctive Remodels</a></li>
+            <li><a href="#">Spec Homes</a></li>
+            <li><a href="#">Fractional Ownership</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Company</p>
+          <ul class="footer-col-list">
+            <li><a href="../../about.html">About Us</a></li>
+            <li><a href="../../about.html#team">Our Team</a></li>
+            <li><a href="../../our-process.html">Our Process</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Portfolio</p>
+          <ul class="footer-col-list">
+            <li><a href="../../projects.html">All Projects</a></li>
+            <li><a href="#">Custom Homes</a></li>
+            <li><a href="#">Remodels</a></li>
+            <li><a href="#">Communities</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Contact</p>
+          <ul class="footer-col-list">
+            <li><a href="../../contact.html">Get a Quote</a></li>
+            <li><a href="../../contact.html">Schedule a Call</a></li>
+            <li><a href="../../contact.html">Visit Our Office</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Yukon Construction. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-yellow-bar"></div>
+  </footer>
+
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lb-close" onclick="closeLightbox()">&#215;</div>
+    <div class="lb-counter" id="lbCounter"></div>
+    <div class="lb-nav lb-prev" onclick="lbNav(-1)">&#8592;</div>
+    <div class="lb-nav lb-next" onclick="lbNav(1)">&#8594;</div>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="">
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </div>
+
+
+  <script>
+    /* ── Gallery tab switching ── */
+    function switchGallery(cat) {
+      document.querySelectorAll('.gtab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.gallery-panel').forEach(p => p.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('gp-' + cat).classList.add('active');
+      currentCategory = cat;
+    }
+
+    /* ── Lightbox ── */
+    const galleryData = {
+      exteriors: [
+        { src: 'images/exteriors/01-entry-motor-court.jpg', caption: 'Front entry and motor court at dusk' },
+        { src: 'images/exteriors/02-pool-dusk.jpg', caption: 'Pool and spa at dusk' },
+        { src: 'images/exteriors/03-porte-cochere.jpg', caption: 'Covered porte-cochère entry' },
+        { src: 'images/exteriors/04-aerial-valley.jpg', caption: 'Aerial view in White Pine Canyon' },
+        { src: 'images/exteriors/05-aerial-topdown.jpg', caption: 'Top-down aerial showing site plan' },
+        { src: 'images/exteriors/06-side-daytime.jpg', caption: 'Side elevation, daytime' },
+        { src: 'images/exteriors/07-pool-patio-side.jpg', caption: 'Pool, patio, and curved roofline at dusk' },
+        { src: 'images/exteriors/08-house-through-aspens.jpg', caption: 'Evening view through aspen grove' }
+      ],
+      interiors: [
+        { src: 'images/interiors/01-great-room.jpg', caption: 'Great room with curved wood ceiling and panoramic windows' },
+        { src: 'images/interiors/02-kitchen.jpg', caption: 'Kitchen with marble island and wood cabinetry' },
+        { src: 'images/interiors/03-master-bedroom.jpg', caption: 'Master bedroom with curved window wall' },
+        { src: 'images/interiors/04-living-staircase.jpg', caption: 'Living area and floating staircase with pendant chandelier' },
+        { src: 'images/interiors/05-lower-family-room.jpg', caption: 'Lower level family room with stone fireplace' },
+        { src: 'images/interiors/06-kitchen-dining.jpg', caption: 'Kitchen and dining with curved columns and wood-knot pendant' },
+        { src: 'images/interiors/07-dining-room.jpg', caption: 'Formal dining room with custom built-in cabinetry' },
+        { src: 'images/interiors/08-kitchen-island.jpg', caption: 'Kitchen island with UFO pendants and forest views' },
+        { src: 'images/interiors/09-primary-suite.jpg', caption: 'Primary suite with fireplace and ski slope views' },
+        { src: 'images/interiors/10-guest-bedroom.jpg', caption: 'Guest bedroom suite' },
+        { src: 'images/interiors/11-sitting-room-views.jpg', caption: 'Sitting room with telescope and panoramic mountain views' },
+        { src: 'images/interiors/12-lower-living-room.jpg', caption: 'Lower level living room' },
+        { src: 'images/interiors/13-game-room.jpg', caption: 'Game room with ping pong and foosball' },
+        { src: 'images/interiors/14-kids-bunk-room.jpg', caption: 'Kids bunk room' },
+        { src: 'images/interiors/15-kids-playroom.jpg', caption: 'Kids playroom with ski slope views' }
+      ],
+      specialties: [
+        { src: 'images/specialties/01-floating-staircase.jpg', caption: 'Floating staircase — wood treads, steel stringers, glass railing' },
+        { src: 'images/specialties/02-curved-columns-fireplace.jpg', caption: 'Curved wood column system and stone fireplace detail' },
+        { src: 'images/specialties/03-bar-butlers-pantry.jpg', caption: 'Bar and butler\'s pantry with custom millwork' },
+        { src: 'images/specialties/04-primary-bath.jpg', caption: 'Primary bath with frameless glass shower' },
+        { src: 'images/specialties/05-ski-room.jpg', caption: 'Dedicated ski and boot storage room' },
+        { src: 'images/specialties/06-gear-coat-room.jpg', caption: 'Ski gear and coat room with custom cubbies' },
+        { src: 'images/specialties/07-spa-reception.jpg', caption: 'Spa reception and prep area' },
+        { src: 'images/specialties/08-fitness-yoga-room.jpg', caption: 'Fitness and yoga studio with ski slope views' }
+      ]
+    };
+
+    let currentCategory = 'exteriors';
+    let currentIndex = 0;
+
+    function openLightbox(cat, idx) {
+      currentCategory = cat;
+      currentIndex = idx;
+      showLbImage();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function showLbImage() {
+      const items = galleryData[currentCategory];
+      const item = items[currentIndex];
+      document.getElementById('lbImg').src = item.src;
+      document.getElementById('lbCaption').textContent = item.caption;
+      document.getElementById('lbCounter').textContent =
+        (currentIndex + 1) + ' / ' + items.length;
+    }
+
+    function lbNav(dir) {
+      const items = galleryData[currentCategory];
+      currentIndex = (currentIndex + dir + items.length) % items.length;
+      showLbImage();
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'ArrowRight') lbNav(1);
+      if (e.key === 'ArrowLeft') lbNav(-1);
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ── Hero image ken-burns on load ── */
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+
+    /* ── Scroll reveal ── */
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.10 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── Nav transparency on scroll ── */
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(10,10,10,0.96)'
+        : 'rgba(10,10,10,0.82)';
+    });
+  </script>
+
+</body>
+</html>

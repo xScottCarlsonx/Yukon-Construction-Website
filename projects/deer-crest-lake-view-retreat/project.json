@@ -1,0 +1,54 @@
+{
+  "slug": "deer-crest-lake-view-retreat",
+  "title": "Deer Crest Lake View Retreat",
+  "subtitle": "A full remodel with panoramic Jordanelle Reservoir views in Deer Crest",
+  "location": "Park City, Utah",
+  "community": "Deer Crest — Park City, Utah",
+  "type": "Remodel",
+  "status": "Completed",
+  "description": "A complete remodel of this Deer Crest estate elevated every space — from the great room with its floor-to-ceiling windows framing panoramic views of the Jordanelle Reservoir, to a fully appointed lower level built for year-round entertaining. Natural stone, warm wood, and a transitional design sensibility give the home a timeless mountain character that feels at once refined and relaxed.\n\nThe scope of the remodel extended across all levels: updated kitchen and dining areas open to sweeping reservoir views, a loft seating perch above the main living space, and a lower level anchored by a recreation room, home theater, wet bar, and a custom soda fountain — making this home as much a family retreat as it is an entertainer's dream.",
+  "highlights": [
+    "Full interior and exterior remodel in Deer Crest",
+    "Panoramic Jordanelle Reservoir views through floor-to-ceiling windows",
+    "Great room with soaring stone fireplace wall",
+    "Loft seating overlooking main living space",
+    "Lower level with rec room, theater, wet bar, and custom soda fountain",
+    "Steam room and spa amenities",
+    "Landscaped grounds with waterfall pond feature"
+  ],
+  "categories": ["exteriors", "interiors", "specialties"],
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-exterior-night.jpg", "caption": "Rear elevation at dusk with waterfall pond" },
+      { "file": "images/exteriors/02-exterior-day.jpg", "caption": "Front elevation in winter" },
+      { "file": "images/exteriors/03-deck.jpg", "caption": "Deck with mountain views" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-living-room.jpg", "caption": "Living room with stone fireplace and reservoir views" },
+      { "file": "images/interiors/02-living-alt.jpg", "caption": "Living area" },
+      { "file": "images/interiors/03-dining.jpg", "caption": "Dining room" },
+      { "file": "images/interiors/04-kitchen.jpg", "caption": "Kitchen" },
+      { "file": "images/interiors/05-family-room.jpg", "caption": "Family room" },
+      { "file": "images/interiors/06-bedroom.jpg", "caption": "Bedroom suite" },
+      { "file": "images/interiors/07-bedroom-windows.jpg", "caption": "Bedroom with panoramic windows" },
+      { "file": "images/interiors/08-guest-room.jpg", "caption": "Guest room" },
+      { "file": "images/interiors/09-sitting-area.jpg", "caption": "Sitting area" },
+      { "file": "images/interiors/10-loft.jpg", "caption": "Loft" },
+      { "file": "images/interiors/11-loft-seating.jpg", "caption": "Loft seating area" },
+      { "file": "images/interiors/12-rec-room-pool-table.jpg", "caption": "Recreation room with pool table" },
+      { "file": "images/interiors/13-rec-room.jpg", "caption": "Recreation room" },
+      { "file": "images/interiors/14-home-office.jpg", "caption": "Home office" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-primary-bath.jpg", "caption": "Primary bathroom" },
+      { "file": "images/specialties/02-guest-bath.jpg", "caption": "Guest bath" },
+      { "file": "images/specialties/03-kitchen-range.jpg", "caption": "Kitchen range detail" },
+      { "file": "images/specialties/04-soda-bar.jpg", "caption": "Custom soda bar" },
+      { "file": "images/specialties/05-soda-fountain.jpg", "caption": "Soda fountain detail" },
+      { "file": "images/specialties/06-wet-bar.jpg", "caption": "Wet bar" },
+      { "file": "images/specialties/07-steam-room.jpg", "caption": "Steam room" },
+      { "file": "images/specialties/08-theater.jpg", "caption": "Home theater" }
+    ]
+  }
+}

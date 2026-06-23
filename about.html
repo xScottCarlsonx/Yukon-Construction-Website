@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Yukon Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ═══ TOKENS ═══════════════════════════════════════════ */
+    :root {
+      --yellow:   #F2C53D;
+      --yellow-dk:#C49B1E;
+      --graphite: #2B2B2B;
+      --carbon:   #141414;
+      --onyx:     #0C0C0C;
+      --silver:   #B8B5AE;
+      --sand:     #EAE6DC;
+      --sand-lt:  #F2EEE6;
+      --muted:    #8A8580;
+      --white:    #FFFFFF;
+      --border:   rgba(255,255,255,0.10);
+      --font-d:   "Playfair Display", Georgia, serif;
+      --font-b:   "Montserrat", -apple-system, sans-serif;
+      --h:        72px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body, html { width: 100vw; overflow-x: hidden; background: var(--onyx); }
+    body { font-family: var(--font-b); color: var(--sand); font-size: 16px; }
+    img { display: block; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ═══ UTILITY ══════════════════════════════════════════ */
+    .label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow);
+    }
+    .btn-y {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 14px 30px;
+      transition: opacity 0.2s;
+    }
+    .btn-y:hover { opacity: 0.88; }
+    .btn-ghost {
+      display: inline-block; font-family: var(--font-b);
+      font-size: 12px; font-weight: 400; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--sand);
+      border: 1px solid rgba(234,230,220,0.38); padding: 14px 30px;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--sand); }
+
+    /* ═══ NAV ═══════════════════════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+      height: var(--h);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10,10,10,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo img { height: 58px; width: auto; display: block; }
+    .nav-links {
+      display: flex; gap: 28px; list-style: none;
+      position: absolute; left: 50%; transform: translateX(-50%);
+    }
+    .nav-links a {
+      font-size: 13px; font-weight: 400; letter-spacing: 0.06em;
+      color: rgba(234,230,220,0.68); transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--white); }
+    .nav-cta {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.10em;
+      text-transform: uppercase; color: var(--onyx);
+      background: var(--yellow); padding: 10px 22px;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.88; }
+
+    /* ═══ HERO ═══════════════════════════════════════════════ */
+    .hero {
+      position: relative; height: 72vh; min-height: 520px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://picsum.photos/seed/yukon-team-mountain/1920/1080') center 30%/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.40) 65%, rgba(8,8,8,0.20) 100%),
+        linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.30) 40%, rgba(8,8,8,0.05) 80%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 64px 72px;
+      max-width: 760px;
+    }
+    .hero-content .label { margin-bottom: 18px; display: block; }
+    .hero-h1 {
+      font-family: var(--font-d); font-size: clamp(38px, 5vw, 72px);
+      font-weight: 500; line-height: 1.05; letter-spacing: -0.025em;
+      color: var(--sand-lt); margin-bottom: 20px;
+    }
+    .hero-h1 em { font-style: normal; color: var(--white); }
+    .hero-desc {
+      font-size: 16px; font-weight: 300; line-height: 1.78;
+      color: rgba(234,230,220,0.65); max-width: 560px;
+    }
+
+    /* Yellow rule beneath hero */
+    .hero-rule {
+      height: 4px; background: var(--yellow);
+      width: 100%;
+    }
+
+    /* ═══ STORY SECTION ══════════════════════════════════════ */
+    .story {
+      background: var(--onyx);
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0; align-items: stretch;
+    }
+    .story-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--h) + 80px) 64px 80px;
+    }
+    .story-text .label { margin-bottom: 20px; display: block; }
+    .story-h2 {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.12;
+      margin-bottom: 28px;
+    }
+    .story-h2 em { font-style: normal; color: var(--white); }
+    .story-lead {
+      font-family: var(--font-d); font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 400; font-style: italic; line-height: 1.65;
+      color: var(--silver); margin-bottom: 28px;
+      padding-left: 20px; border-left: 2px solid var(--yellow);
+    }
+    .story-p {
+      font-size: 15px; font-weight: 300; line-height: 1.85;
+      color: var(--muted); margin-bottom: 20px;
+    }
+    .story-p:last-of-type { margin-bottom: 0; }
+    .story-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .story-img {
+      position: absolute; inset: 0;
+      background: var(--graphite);
+    }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ═══ MISSION SECTION ════════════════════════════════════ */
+    .mission {
+      background: var(--carbon);
+      padding: 120px 64px;
+    }
+    .mission-head { margin-bottom: 72px; }
+    .mission-head .label { margin-bottom: 18px; display: block; }
+    .mission-h2 {
+      font-family: var(--font-d); font-size: clamp(30px, 3.4vw, 50px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.1;
+      max-width: 720px; margin-bottom: 28px;
+    }
+    .mission-h2 em { font-style: normal; color: var(--white); }
+    .mission-statement {
+      font-size: 16px; font-weight: 300; line-height: 1.85;
+      color: var(--muted); max-width: 680px;
+    }
+
+    .mission-pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-top: 64px;
+    }
+    .pillar {
+      background: var(--graphite);
+      padding: 48px 40px;
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .pillar::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--yellow);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .pillar:hover::before { transform: scaleX(1); }
+    .pillar:hover { background: #2e2e2e; }
+    .pillar-num {
+      font-family: var(--font-d); font-size: 52px; font-weight: 400;
+      color: rgba(242,197,61,0.18); line-height: 1;
+      margin-bottom: 20px; display: block;
+    }
+    .pillar-title {
+      font-family: var(--font-d); font-size: clamp(20px, 1.8vw, 26px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .pillar-title em { font-style: normal; color: var(--white); }
+    .pillar-p {
+      font-size: 14px; font-weight: 300; line-height: 1.82;
+      color: var(--muted);
+    }
+
+    /* ═══ TEAM SECTION ═══════════════════════════════════════ */
+    .team {
+      background: var(--onyx);
+      padding: 120px 0;
+    }
+    .team-head {
+      padding: 0 64px; margin-bottom: 64px;
+    }
+    .team-head .label { margin-bottom: 18px; display: block; }
+    .team-h2 {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .team-h2 em { font-style: normal; color: var(--white); }
+    .team-intro {
+      font-size: 15px; font-weight: 300; line-height: 1.82;
+      color: var(--muted); max-width: 600px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      padding: 0;
+    }
+    .team-card {
+      position: relative; overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--graphite);
+      cursor: default;
+    }
+    .team-card img {
+      width: 100%; height: 100%;
+      transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .team-card:hover img { transform: scale(1.05); }
+    .team-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.90) 0%, rgba(8,8,8,0.30) 50%, rgba(8,8,8,0) 80%);
+      transition: background 0.3s;
+    }
+    .team-card:hover::after {
+      background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, rgba(8,8,8,0.50) 55%, rgba(8,8,8,0.10) 80%);
+    }
+    .team-info {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      padding: 24px 22px;
+    }
+    .team-role {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 6px;
+      display: block;
+    }
+    .team-name {
+      font-family: var(--font-d); font-size: 18px; font-weight: 500;
+      color: var(--sand-lt); line-height: 1.2;
+    }
+    .team-bio {
+      font-size: 12px; font-weight: 300; line-height: 1.7;
+      color: rgba(234,230,220,0.60); margin-top: 8px;
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      max-height: 0; overflow: hidden;
+      transition: opacity 0.35s ease, transform 0.35s ease, max-height 0.35s ease;
+    }
+    .team-card:hover .team-bio {
+      opacity: 1; transform: translateY(0); max-height: 80px;
+    }
+
+    /* ═══ NUMBERS STRIP ══════════════════════════════════════ */
+    .numbers {
+      background: var(--yellow);
+      padding: 72px 64px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    .number-item { text-align: center; }
+    .number-val {
+      font-family: var(--font-d); font-size: clamp(40px, 4.5vw, 64px);
+      font-weight: 500; color: var(--onyx); line-height: 1; margin-bottom: 8px;
+    }
+    .number-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.20em;
+      text-transform: uppercase; color: rgba(12,12,12,0.60);
+    }
+
+    /* ═══ VALUES STRIP ═══════════════════════════════════════ */
+    .values {
+      background: var(--graphite);
+      padding: 80px 64px;
+      display: flex; gap: 48px; align-items: flex-start;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .values-intro { flex: 0 0 320px; }
+    .values-intro .label { margin-bottom: 16px; display: block; }
+    .values-intro-h {
+      font-family: var(--font-d); font-size: clamp(22px, 2vw, 30px);
+      font-weight: 500; color: var(--sand-lt); line-height: 1.2;
+    }
+    .values-intro-h em { font-style: normal; color: var(--white); }
+    .values-list {
+      flex: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 32px 48px;
+    }
+    .value-item {}
+    .value-item-title {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.10em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 8px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .value-item-title::before {
+      content: ''; display: block; width: 20px; height: 1px; background: var(--yellow);
+    }
+    .value-item-p {
+      font-size: 13px; font-weight: 300; line-height: 1.78; color: var(--muted);
+    }
+
+    /* ═══ CTA STRIP ══════════════════════════════════════════ */
+    .cta-strip {
+      background: var(--carbon);
+      padding: 120px 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 48px;
+    }
+    .cta-strip-text {}
+    .cta-strip-label {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--yellow); margin-bottom: 16px;
+    }
+    .cta-strip-h2 {
+      font-family: var(--font-d); font-size: clamp(28px, 3vw, 44px);
+      font-weight: 500; line-height: 1.12; color: var(--sand-lt);
+    }
+    .cta-strip-h2 em { font-style: normal; color: var(--white); }
+    .cta-strip-actions { display: flex; gap: 16px; flex-shrink: 0; }
+
+    /* ═══ FOOTER ═════════════════════════════════════════════ */
+    .footer {
+      background: var(--onyx); border-top: 1px solid var(--border);
+      padding: 64px 64px 44px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 80px; margin-bottom: 56px;
+    }
+    .footer-logo img { height: 26px; width: auto; display: block; margin-bottom: 18px; }
+    .footer-tagline {
+      font-size: 13px; font-weight: 300; line-height: 1.70; color: var(--muted);
+    }
+    .footer-cols {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+    }
+    .footer-col-hd {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.20em;
+      text-transform: uppercase; color: var(--sand); margin-bottom: 18px;
+    }
+    .footer-col-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-list a {
+      font-size: 13px; font-weight: 300; color: var(--muted); transition: color 0.2s;
+    }
+    .footer-col-list a:hover { color: var(--sand); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-copy { font-size: 12px; color: var(--muted); }
+    .footer-legal { display: flex; gap: 20px; list-style: none; }
+    .footer-legal a { font-size: 12px; color: var(--muted); transition: color 0.2s; }
+    .footer-legal a:hover { color: var(--sand); }
+    .footer-yellow-bar { height: 4px; background: var(--yellow); margin-top: 44px; }
+
+    /* ═══ SCROLL ANIMATION ═══════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════
+       NAV
+  ══════════════════════════════════════════ -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img src="brand_assets/Yukon__HORIZONTAL_INVERSE.png" alt="Yukon Construction">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="our-process.html">Our Process</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get in Touch</a>
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════
+       OUR STORY
+  ══════════════════════════════════════════ -->
+  <section class="story" id="story">
+    <div class="story-text reveal">
+      <span class="label">Our Story</span>
+      <h2 class="story-h2">Built From the Ground Up,<br>Right Here in <em>Park City.</em></h2>
+      <p class="story-lead">"Yukon was built on a simple conviction: that luxury mountain homes deserve builders who will stop at nothing to get it right."</p>
+      <p class="story-p">Yukon Construction was founded in Park City, Utah, by Bart Carlson — a builder with a vision as uncompromising as the terrain: that high-altitude construction demanded a level of craft, commitment, and expertise that most contractors weren't willing to match.</p>
+      <p class="story-p">Over 30 years, we've built more than 60 homes across 10 of Utah's most prestigious mountain communities — from The Colony and The Preserve in Park City to Old Town and beyond. Each project has been an exercise in doing things the hard way, because the hard way is the right way.</p>
+      <p class="story-p">The mountains we build in have shaped us as much as we've shaped them. That history is present in every home we build.</p>
+    </div>
+    <div class="story-img-wrap reveal reveal-delay-2">
+      <div class="story-img">
+        <img src="https://picsum.photos/seed/yukon-founders-mountain/800/1067" alt="Yukon founders on site">
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       VALUES
+  ══════════════════════════════════════════ -->
+  <section class="values">
+    <div class="values-intro reveal">
+      <span class="label">What Guides Us</span>
+      <h2 class="values-intro-h">The Principles Behind<br><em>Every Build.</em></h2>
+    </div>
+    <div class="values-list">
+      <div class="value-item reveal">
+        <p class="value-item-title">Craftsmanship First</p>
+        <p class="value-item-p">The quality of what we build is felt before it's seen. We take the time to do every job right — from structural framing to final finishes — because shortcuts have no place in a Yukon home.</p>
+      </div>
+      <div class="value-item reveal reveal-delay-1">
+        <p class="value-item-title">Client Partnership</p>
+        <p class="value-item-p">We are an extension of your vision, not a substitute for it. Every decision is made together, with honest communication about cost, timeline, and trade-offs at every step of the build.</p>
+      </div>
+      <div class="value-item reveal reveal-delay-2">
+        <p class="value-item-title">Mountain Expertise</p>
+        <p class="value-item-p">We've built in conditions other contractors won't attempt — high altitude, complex terrain, demanding logistics. That depth of experience is what lets us say yes when others say it can't be done.</p>
+      </div>
+      <div class="value-item reveal reveal-delay-3">
+        <p class="value-item-title">Community Roots</p>
+        <p class="value-item-p">Yukon is part of the communities we build in. We work with local trades, support local suppliers, and take our role as a long-term contributor to Park City and the surrounding mountain communities seriously.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       OUR MISSION
+  ══════════════════════════════════════════ -->
+  <section class="mission" id="mission">
+    <div class="mission-head reveal">
+      <span class="label">Our Mission</span>
+      <h2 class="mission-h2">To Build Homes That<br><em>Stand the Test of Time.</em></h2>
+      <p class="mission-statement">Our mission is simple: deliver homes of such exceptional quality that they become permanent fixtures of the landscape — and of the families who live in them. We measure success not in square footage or market price, but in the relationships we keep and the craftsmanship we leave behind.</p>
+    </div>
+
+    <div class="mission-pillars">
+      <div class="pillar reveal">
+        <span class="pillar-num">01</span>
+        <h3 class="pillar-title">Uncompromising <em>Quality</em></h3>
+        <p class="pillar-p">Every material is hand-selected. Every subcontractor is vetted. Our team of elite tradespeople has been assembled over decades — people who share our standard for precision and our intolerance for shortcuts.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <span class="pillar-num">02</span>
+        <h3 class="pillar-title">True <em>Collaboration</em></h3>
+        <p class="pillar-p">We build with our clients, not for them. From the first concept meeting to the final walkthrough, our process is built on transparency, honest communication, and shared ownership of every outcome.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <span class="pillar-num">03</span>
+        <h3 class="pillar-title">Mountain <em>Expertise</em></h3>
+        <p class="pillar-p">High-altitude construction has unique demands — climate, terrain, material performance, and regulatory complexity. Over 30 years and 60+ homes, we've navigated every challenge the mountain west can present, and that experience is embedded in every decision we make.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       OUR TEAM
+  ══════════════════════════════════════════ -->
+  <section class="team" id="team">
+    <div class="team-head reveal">
+      <span class="label">The People</span>
+      <h2 class="team-h2">The Hands and Minds<br><em>Behind Every Home.</em></h2>
+      <p class="team-intro">Our team is the reason our homes are what they are. From our founder to our field crews, every person at Yukon brings the same standard of care, expertise, and accountability to their work.</p>
+    </div>
+
+    <div class="team-grid">
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-bart/600/800" alt="Bart Carlson">
+        <div class="team-info">
+          <span class="team-role">President</span>
+          <h3 class="team-name">Bart Carlson</h3>
+          <p class="team-bio">Three decades building in the mountain west. Bart's vision and hands-on leadership have defined every home Yukon has ever built.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-scott/600/800" alt="Scott Carlson">
+        <div class="team-info">
+          <span class="team-role">Operations</span>
+          <h3 class="team-name">Scott Carlson</h3>
+          <p class="team-bio">Keeps every moving part of the business aligned — from subcontractor relationships to project logistics and day-to-day operations.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-ryanca/600/800" alt="Ryan Carlson">
+        <div class="team-info">
+          <span class="team-role">Project Management</span>
+          <h3 class="team-name">Ryan Carlson</h3>
+          <p class="team-bio">Manages client relationships and project timelines from groundbreaking to final walkthrough, making sure nothing falls through the cracks.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-ryanco/600/800" alt="Ryan Cannon">
+        <div class="team-info">
+          <span class="team-role">Project Management</span>
+          <h3 class="team-name">Ryan Cannon</h3>
+          <p class="team-bio">Brings precise scheduling and clear communication to every build, keeping clients informed and projects on track from start to finish.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-amanda/600/800" alt="Amanda Holt">
+        <div class="team-info">
+          <span class="team-role">Administration</span>
+          <h3 class="team-name">Amanda Holt</h3>
+          <p class="team-bio">The organizational backbone of Yukon — coordinating everything behind the scenes to keep the team, the clients, and the builds moving forward.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-collin/600/800" alt="Collin Wright">
+        <div class="team-info">
+          <span class="team-role">Finance</span>
+          <h3 class="team-name">Collin Wright</h3>
+          <p class="team-bio">Manages project budgets and financial reporting with the precision that Yukon's high-end builds demand — so clients always know where their investment stands.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-justin/600/800" alt="Justin Cummings">
+        <div class="team-info">
+          <span class="team-role">Senior Superintendent</span>
+          <h3 class="team-name">Justin Cummings</h3>
+          <p class="team-bio">Veteran field leader with deep experience running the complex, large-scale builds Yukon is known for across the Wasatch.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-terry/600/800" alt="Terry Jeffs">
+        <div class="team-info">
+          <span class="team-role">Senior Superintendent</span>
+          <h3 class="team-name">Terry Jeffs</h3>
+          <p class="team-bio">Decades of on-site experience and an eye for quality at every stage — the kind of superintendent clients trust with their most demanding builds.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-jake/600/800" alt="Jake Kennedy">
+        <div class="team-info">
+          <span class="team-role">Superintendent</span>
+          <h3 class="team-name">Jake Kennedy</h3>
+          <p class="team-bio">Sharp eye for detail and a commitment to Yukon's standard of craft — managing on-site crews with accountability on every active build.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-kaelin/600/800" alt="Kaelin Cummings">
+        <div class="team-info">
+          <span class="team-role">Superintendent</span>
+          <h3 class="team-name">Kaelin Cummings</h3>
+          <p class="team-bio">Manages daily construction activity and on-site crews with the precision and accountability that every Yukon job site demands.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-andrew/600/800" alt="Andrew Duxbury">
+        <div class="team-info">
+          <span class="team-role">Field Crew</span>
+          <h3 class="team-name">Andrew Duxbury</h3>
+          <p class="team-bio">Part of the core field team doing the hands-on work that makes a Yukon home what it is — every day, on every site.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-michael/600/800" alt="Michael Cummings">
+        <div class="team-info">
+          <span class="team-role">Field Crew</span>
+          <h3 class="team-name">Michael Cummings</h3>
+          <p class="team-bio">A trusted member of the field crew, bringing dedication and craftsmanship to the details that define a finished Yukon home.</p>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <img src="https://picsum.photos/seed/yukon-barbara/600/800" alt="Barbara Clendennen">
+        <div class="team-info">
+          <span class="team-role">Accounting</span>
+          <h3 class="team-name">Barbara Clendennen</h3>
+          <p class="team-bio">Keeps Yukon's financials tight and accurate — bringing the same attention to detail to the books that the team brings to every build.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       CTA STRIP
+  ══════════════════════════════════════════ -->
+  <section class="cta-strip">
+    <div class="cta-strip-text">
+      <p class="cta-strip-label">Start Your Project</p>
+      <h2 class="cta-strip-h2">Ready to build something<br><em>extraordinary?</em></h2>
+    </div>
+    <div class="cta-strip-actions">
+      <a href="contact.html" class="btn-y">Get a Quote</a>
+      <a href="projects.html" class="btn-ghost">View Our Work</a>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <img src="brand_assets/Yukon__HORIZONTAL_WHITE.png" alt="Yukon Construction">
+        </div>
+        <p class="footer-tagline">Building unparalleled mountain luxury — one home at a time.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-col-hd">Services</p>
+          <ul class="footer-col-list">
+            <li><a href="index.html#services">Custom Homes</a></li>
+            <li><a href="index.html#services">Distinctive Remodels</a></li>
+            <li><a href="index.html#services">Spec Homes</a></li>
+            <li><a href="index.html#services">Fractional Ownership</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Company</p>
+          <ul class="footer-col-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#team">Our Team</a></li>
+            <li><a href="our-process.html">Our Process</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Portfolio</p>
+          <ul class="footer-col-list">
+            <li><a href="projects.html">All Projects</a></li>
+            <li><a href="projects.html">Custom Homes</a></li>
+            <li><a href="projects.html">Remodels</a></li>
+            <li><a href="projects.html">Communities</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-col-hd">Contact</p>
+          <ul class="footer-col-list">
+            <li><a href="contact.html">Get a Quote</a></li>
+            <li><a href="contact.html">Schedule a Call</a></li>
+            <li><a href="contact.html">Visit Our Office</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Yukon Construction. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+    <div class="footer-yellow-bar"></div>
+  </footer>
+
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    /* ── Scroll reveal ── */
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.10 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── Nav transparency on scroll ── */
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      nav.style.background = window.scrollY > 60
+        ? 'rgba(10,10,10,0.96)'
+        : 'rgba(10,10,10,0.82)';
+    });
+  </script>
+</body>
+</html>

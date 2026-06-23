@@ -1,0 +1,62 @@
+{
+  "slug": "promontory-modern-mecca",
+  "title": "Promontory Modern Mecca",
+  "community": "Promontory — Park City, Utah",
+  "architect": "Michael Upwall",
+  "size": "8,500 sq ft",
+  "type": "Spec Home",
+  "description": "A statement in pure contemporary design, this 8,500-square-foot spec home at Promontory in Park City is an architectural achievement that pushes the boundaries of mountain modern living. Designed by Michael Upwall and built by Yukon Construction, the home's bold exterior commands attention — a striking interplay of crisp white plaster, warm wood cladding, stone masonry, and frameless glass that opens expansively to the surrounding terrain.\n\nInside, an extraordinary floating staircase — oak treads suspended on black steel stringers behind frameless glass panels — anchors the central living space and becomes a sculptural focal point visible from every level. The great room is a study in volume and light, with soaring ceilings, walls of floor-to-ceiling black-frame windows, and wide-plank white oak floors that flow seamlessly through the open plan. The kitchen features a dramatic black island with a black granite waterfall countertop, flanked by custom dark cabinetry and a full marble slab backsplash. Thoughtfully curated amenities — a dedicated home office, piano room, wine cellar, full gym, billiard and bar area, and a master suite spa with a black glass shower enclosure and freestanding soaking tub — make this home as functional as it is stunning. Every surface, every fixture, and every detail was selected to create a cohesive, world-class contemporary experience.",
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-exterior-aerial-side.jpg", "caption": "Aerial side view of the home" },
+      { "file": "images/exteriors/02-aerial-1.jpg", "caption": "Aerial overview" },
+      { "file": "images/exteriors/03-aerial.jpg", "caption": "Aerial view" },
+      { "file": "images/exteriors/04-back.jpg", "caption": "Rear elevation" },
+      { "file": "images/exteriors/05-entrance-front.jpg", "caption": "Front entry with driveway" },
+      { "file": "images/exteriors/06-entrance-garage.jpg", "caption": "Garage and entry elevation" },
+      { "file": "images/exteriors/07-exterior.jpg", "caption": "Exterior elevation" },
+      { "file": "images/exteriors/08-exterior-night.jpg", "caption": "Exterior at night" },
+      { "file": "images/exteriors/09-exterior-windows.jpg", "caption": "Exterior window facade" },
+      { "file": "images/exteriors/10-patio.jpg", "caption": "Outdoor patio and pool area" },
+      { "file": "images/exteriors/11-exterior-night-garage.jpg", "caption": "Night view of garage and master suite above" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-staircase-entry.jpg", "caption": "Floating staircase at entry" },
+      { "file": "images/interiors/02-great-room-staircase.jpg", "caption": "Great room and staircase" },
+      { "file": "images/interiors/03-kitchen-island.jpg", "caption": "Kitchen island with black granite countertop" },
+      { "file": "images/interiors/04-kitchen-wide.jpg", "caption": "Kitchen wide view" },
+      { "file": "images/interiors/05-kitchen-pantry.jpg", "caption": "Kitchen with pantry wall" },
+      { "file": "images/interiors/06-staircase-lower.jpg", "caption": "Staircase from lower level" },
+      { "file": "images/interiors/07-upper-hallway.jpg", "caption": "Upper floor hallway bridge" },
+      { "file": "images/interiors/08-staircase-evening.jpg", "caption": "Staircase in evening light" },
+      { "file": "images/interiors/09-great-room-evening.jpg", "caption": "Great room in evening light" },
+      { "file": "images/interiors/10-living-room-art.jpg", "caption": "Living room with curated art" },
+      { "file": "images/interiors/11-bedroom.jpg", "caption": "Bedroom suite" },
+      { "file": "images/interiors/12-dining-view.jpg", "caption": "Dining with mountain views" },
+      { "file": "images/interiors/13-fireplace.jpg", "caption": "Stone fireplace in great room" },
+      { "file": "images/interiors/14-interior-living.jpg", "caption": "Open living area" },
+      { "file": "images/interiors/15-interior.jpg", "caption": "Interior overview" },
+      { "file": "images/interiors/16-piano-room.jpg", "caption": "Piano room" },
+      { "file": "images/interiors/17-kitchen.jpg", "caption": "Kitchen" },
+      { "file": "images/interiors/18-kitchen-skylights.jpg", "caption": "Kitchen with skylights" },
+      { "file": "images/interiors/19-living-room.jpg", "caption": "Living room" },
+      { "file": "images/interiors/20-office.jpg", "caption": "Home office" },
+      { "file": "images/interiors/21-ovens-pantry.jpg", "caption": "Double ovens and pantry" },
+      { "file": "images/interiors/22-stairs.jpg", "caption": "Staircase detail" },
+      { "file": "images/interiors/23-view.jpg", "caption": "Mountain view from dining area" },
+      { "file": "images/interiors/24-foyer-windows.jpg", "caption": "Foyer with angled floor-to-ceiling windows" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-staircase-detail.jpg", "caption": "Floating staircase close-up" },
+      { "file": "images/specialties/02-master-bath-shower.jpg", "caption": "Master bath with black glass shower and freestanding tub" },
+      { "file": "images/specialties/03-bath-tub.jpg", "caption": "Freestanding soaking tub" },
+      { "file": "images/specialties/04-bathroom.jpg", "caption": "Master bathroom" },
+      { "file": "images/specialties/05-full-gym.jpg", "caption": "Full home gym" },
+      { "file": "images/specialties/06-gym.jpg", "caption": "Home gym" },
+      { "file": "images/specialties/07-shower.jpg", "caption": "Spa shower" },
+      { "file": "images/specialties/08-game-room-bar.jpg", "caption": "Game room with billiard table and bar" },
+      { "file": "images/specialties/09-wine-cooler.jpg", "caption": "Built-in wine cooler" }
+    ]
+  }
+}

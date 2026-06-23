@@ -1,0 +1,33 @@
+{
+  "slug": "ralph-lauren-inspired-ranch",
+  "title": "Ralph Lauren Inspired Ranch",
+  "community": "The Preserve — Park City, Utah",
+  "architect": "Yukon Construction",
+  "size": "9,000 sq ft",
+  "type": "Custom Home",
+  "description": "Nestled within the gated enclave of The Preserve in Park City, this 9,000-square-foot estate draws its design language from the timeless aesthetic of Ralph Lauren — a world where rugged American ranch heritage meets refined luxury. Yukon Construction served as both architect and builder for this deeply personal project, translating a client's vision into a home that feels at once rooted in the mountain landscape and polished to an exceptional standard.\n\nThe exterior presents a commanding French country ranch profile, with stone masonry, heavy timber accents, and a sprawling footprint that settles naturally into the hillside. A grand motor court and covered entry set the tone for what lies within. Inside, soaring exposed trusses define the great room, hand-crafted cabinetry fills the gourmet kitchen, and richly appointed bedrooms — each with its own fireplace — provide a sense of sanctuary. The lower level opens to a billiard room and full bar, while the outdoor living areas extend the home's warmth to a fire pit terrace and covered patio. Every detail, from the aged hardware to the custom millwork, was selected to reinforce the home's singular vision: the American West at its most refined.",
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-exterior-front.jpg", "caption": "Front elevation" },
+      { "file": "images/exteriors/02-back.jpg", "caption": "Rear elevation" },
+      { "file": "images/exteriors/03-exterior.jpg", "caption": "Exterior elevation" },
+      { "file": "images/exteriors/04-exterior-yard.jpg", "caption": "Exterior and grounds" },
+      { "file": "images/exteriors/05-fire-pit.jpg", "caption": "Outdoor fire pit terrace" },
+      { "file": "images/exteriors/06-patio.jpg", "caption": "Covered patio" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-bedroom.jpg", "caption": "Guest bedroom suite" },
+      { "file": "images/interiors/02-bedroom-fireplace.jpg", "caption": "Bedroom with fireplace" },
+      { "file": "images/interiors/03-dining.jpg", "caption": "Formal dining room" },
+      { "file": "images/interiors/04-kitchen-dining.jpg", "caption": "Kitchen and dining area" },
+      { "file": "images/interiors/05-landing.jpg", "caption": "Entry landing and staircase" },
+      { "file": "images/interiors/06-master.jpg", "caption": "Master bedroom suite" },
+      { "file": "images/interiors/07-pool-table.jpg", "caption": "Billiard room and bar" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-bathroom.jpg", "caption": "Luxury bathroom" },
+      { "file": "images/specialties/02-trusses.jpg", "caption": "Custom exposed timber trusses" }
+    ]
+  }
+}

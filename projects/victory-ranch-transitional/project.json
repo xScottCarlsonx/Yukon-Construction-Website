@@ -1,0 +1,46 @@
+{
+  "slug": "victory-ranch-transitional",
+  "title": "Victory Ranch Transitional",
+  "community": "Victory Ranch — Park City, Utah",
+  "architect": "Michael Upwall",
+  "size": "6,800 sq ft",
+  "type": "Custom Home",
+  "description": "Set against the sweeping high-desert terrain of Victory Ranch, this 6,800-square-foot transitional mountain home strikes a precise balance between raw natural materials and refined contemporary living. Designed by architect Michael Upwall, the home's exterior presents a bold composition of stone masonry, dark-frame window walls, and angular cantilevered decks that frame panoramic views of the Uinta Mountains and surrounding ranch land.\n\nInside, an open great room anchors the main level, where a double-height ceiling, wide-plank hardwood floors, and a wall of glass blur the boundary between indoor comfort and mountain landscape. The kitchen is a study in understated elegance, with custom cabinetry, premium appliances, and a generous island positioned to take advantage of the views. Multiple living spaces — including a lower-level bar, den, and game room — give the home a natural ease for entertaining. Throughout, the detailing is clean and deliberate: stone fireplaces, floating staircases, and spa-caliber bathrooms with freestanding tubs and custom tile work reflect a commitment to craft at every level.",
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-aerial.jpg", "caption": "Aerial view of the home on the Victory Ranch landscape" },
+      { "file": "images/exteriors/02-back.jpg", "caption": "Rear elevation" },
+      { "file": "images/exteriors/03-deck.jpg", "caption": "Cantilevered deck with mountain views" },
+      { "file": "images/exteriors/04-deck-view.jpg", "caption": "Deck view of the surrounding ranch land" },
+      { "file": "images/exteriors/05-decks.jpg", "caption": "Multi-level decks" },
+      { "file": "images/exteriors/06-exterior.jpg", "caption": "Exterior elevation" },
+      { "file": "images/exteriors/07-front-1.jpg", "caption": "Front elevation in winter" },
+      { "file": "images/exteriors/08-front.jpg", "caption": "Front elevation" },
+      { "file": "images/exteriors/09-window.jpg", "caption": "Dramatic angled window wall detail" },
+      { "file": "images/exteriors/10-windows.jpg", "caption": "Exterior window facade" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-bar.jpg", "caption": "Lower-level bar" },
+      { "file": "images/interiors/02-basement.jpg", "caption": "Lower level" },
+      { "file": "images/interiors/03-bedroom.jpg", "caption": "Bedroom suite" },
+      { "file": "images/interiors/04-bedroom-fireplace.jpg", "caption": "Bedroom with stone fireplace" },
+      { "file": "images/interiors/05-den-bar.jpg", "caption": "Den and bar area" },
+      { "file": "images/interiors/06-dining.jpg", "caption": "Dining area" },
+      { "file": "images/interiors/07-dining-view.jpg", "caption": "Dining with mountain views" },
+      { "file": "images/interiors/08-kitchen.jpg", "caption": "Chef's kitchen" },
+      { "file": "images/interiors/09-kitchen-dining-living.jpg", "caption": "Open-plan kitchen, dining, and living" },
+      { "file": "images/interiors/10-living.jpg", "caption": "Main living room" },
+      { "file": "images/interiors/11-living-stairs.jpg", "caption": "Living room and staircase" },
+      { "file": "images/interiors/12-second-floor-view.jpg", "caption": "Bird's-eye view of great room from second floor" },
+      { "file": "images/interiors/13-view.jpg", "caption": "Bedroom with mountain view fireplace" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-bathroom.jpg", "caption": "Spa bathroom" },
+      { "file": "images/specialties/02-bathroom-window.jpg", "caption": "Bathroom with mountain view window" },
+      { "file": "images/specialties/03-counter.jpg", "caption": "Custom countertop detail" },
+      { "file": "images/specialties/04-tub-shower.jpg", "caption": "Freestanding tub and shower" },
+      { "file": "images/specialties/05-vanity.jpg", "caption": "Custom vanity" }
+    ]
+  }
+}

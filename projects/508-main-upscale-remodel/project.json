@@ -1,0 +1,37 @@
+{
+  "slug": "508-main-upscale-remodel",
+  "title": "Upscale Main Street Remodel",
+  "subtitle": "A full commercial remodel of a historic Park City landmark with the Rockwell Group",
+  "location": "Park City, Utah",
+  "community": "Old Town — Park City, Utah",
+  "architect": "Yukon Construction",
+  "designer": "Rockwell Group",
+  "type": "Remodel",
+  "status": "Completed",
+  "description": "Down to the smallest detail, Yukon's collaboration with one of the country's top design firms brings a whole new upscale dining experience to Main Street Park City. Rebuilt after the Great Fire of 1898, this historic landmark was due for a contemporary refresh.\n\nYukon worked with the New York-based Rockwell Group to complete a full exterior and interior commercial remodel of this long-time Main Street establishment. We carefully remodeled the historic exterior to maintain the building's downtown Park City vibe and completely overhauled the interior to create a contemporary, state-of-the-art restaurant design. Since the restaurant's remodeling, 508 Main has hosted countless celebrity parties and fine dining affairs.",
+  "highlights": [
+    "Full commercial exterior and interior remodel",
+    "Collaboration with New York-based Rockwell Group",
+    "Preserved historic exterior character of the 1898 landmark",
+    "Contemporary state-of-the-art restaurant interior",
+    "Private dining room",
+    "Host to celebrity parties and fine dining events"
+  ],
+  "categories": ["exteriors", "interiors"],
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-exterior-front.jpg", "caption": "Main Street front elevation" },
+      { "file": "images/exteriors/02-exterior-corner.jpg", "caption": "Corner elevation" },
+      { "file": "images/exteriors/03-exterior-length.jpg", "caption": "Side elevation" },
+      { "file": "images/exteriors/04-exterior-back.jpg", "caption": "Rear elevation" },
+      { "file": "images/exteriors/05-aerial.jpg", "caption": "Aerial view on Main Street" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-interior.jpg", "caption": "Main dining room interior" },
+      { "file": "images/interiors/02-private-dining.jpg", "caption": "Private dining room" },
+      { "file": "images/interiors/03-stairs-hostess.jpg", "caption": "Staircase and hostess area" },
+      { "file": "images/interiors/04-stairs.jpg", "caption": "Staircase detail" }
+    ]
+  }
+}

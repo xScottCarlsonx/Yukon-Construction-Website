@@ -1,0 +1,53 @@
+{
+  "slug": "white-pine-mountain-modern",
+  "title": "White Pine Mountain Modern",
+  "subtitle": "Contemporary mountain living in The Colony at White Pine Canyon",
+  "location": "Park City, Utah",
+  "community": "The Colony at White Pine Canyon",
+  "architect": "Michael Upwall",
+  "size": "11,000 sq ft",
+  "type": "Custom Home",
+  "status": "Completed",
+  "description": "Clean. Sleek. Contemporary. This modern mountain home is all that and more. Featuring cutting-edge architecture and interior design, this modern masterpiece makes a statement in The Colony at White Pine Canyon.\n\nCustom built in 2019 by Yukon Construction, this ski-in / ski-out mountain retreat boasts panoramic views from its location inside Canyons at Park City Mountain. The gray stone, black steel, and wood exterior inspired the modern mountain interior design dominated by a black, white, and gray pallet punctuated by wood, steel, and glass elements. In addition to its six bedrooms with full baths, this contemporary mountain design brings the luxury resort experience home with full spa amenities – including a massage room, steam room, and dry sauna.",
+  "highlights": [
+    "Architecture by Michael Upwall",
+    "11,000 sq ft across multiple levels",
+    "The Colony at White Pine Canyon — private ski community within Canyons at Park City",
+    "Open-plan great room with living, dining, and kitchen",
+    "Primary suite with dedicated sitting area",
+    "Private spa suite",
+    "Home theater"
+  ],
+  "categories": ["exteriors", "interiors", "specialties"],
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-exterior-main.jpg", "caption": "Main exterior elevation" },
+      { "file": "images/exteriors/02-entrance.jpg", "caption": "Entry approach" },
+      { "file": "images/exteriors/03-architecture.jpg", "caption": "Architectural detail" },
+      { "file": "images/exteriors/04-aerial.jpg", "caption": "Aerial view" },
+      { "file": "images/exteriors/05-aerial-alt.jpg", "caption": "Aerial view" },
+      { "file": "images/exteriors/06-landscaping.jpg", "caption": "Landscaping and site" },
+      { "file": "images/exteriors/07-exterior-wide.jpg", "caption": "Wide exterior view" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-living-room.jpg", "caption": "Great room" },
+      { "file": "images/interiors/02-living-stairs.jpg", "caption": "Living area and staircase" },
+      { "file": "images/interiors/03-kitchen-living.jpg", "caption": "Kitchen and living open plan" },
+      { "file": "images/interiors/04-kitchen.jpg", "caption": "Kitchen" },
+      { "file": "images/interiors/05-range.jpg", "caption": "Professional range and hood" },
+      { "file": "images/interiors/06-dining.jpg", "caption": "Dining area" },
+      { "file": "images/interiors/07-dining-room.jpg", "caption": "Dining room" },
+      { "file": "images/interiors/08-fireplace.jpg", "caption": "Fireplace detail" },
+      { "file": "images/interiors/09-bedroom.jpg", "caption": "Bedroom suite" },
+      { "file": "images/interiors/10-bedroom-alt.jpg", "caption": "Bedroom suite" },
+      { "file": "images/interiors/11-bedroom-suite.jpg", "caption": "Bedroom suite" },
+      { "file": "images/interiors/12-bath.jpg", "caption": "Primary bath" },
+      { "file": "images/interiors/13-bathroom-alt.jpg", "caption": "Bath suite" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-spa.jpg", "caption": "Private spa suite" },
+      { "file": "images/specialties/02-theater.jpg", "caption": "Home theater" }
+    ]
+  }
+}

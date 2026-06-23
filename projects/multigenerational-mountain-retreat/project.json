@@ -1,0 +1,67 @@
+{
+  "slug": "white-pine-mountain-modern",
+  "title": "Multigenerational Mountain Retreat",
+  "subtitle": "Ski-in/ski-out contemporary masterpiece in The Colony at White Pine Canyon",
+  "location": "Park City, Utah",
+  "community": "The Colony at White Pine Canyon",
+  "architect": "Michael Upwall",
+  "designer": "Pam Smith Design",
+  "size": "17,000 sq ft",
+  "year": 2023,
+  "type": "Custom Home",
+  "status": "Completed",
+  "description": "Designed to bring generations together under one roof, this 17,000 sq ft ski-in / ski-out estate in The Colony at White Pine Canyon is among the most ambitious family residences Yukon has ever built. Completed in 2023 with architecture by Michael Upwall and interiors by Pam Smith Design, the home earns its name across every level — from a resort-caliber main floor to a fully independent lower level purpose-built for extended family.\n\nThe great room sets the tone: a soaring curved wood ceiling crowns an open plan where living, dining, and a dual-island kitchen flow together beneath panoramic windows facing the Canyons ski runs. A full spa wing, wine cellar, custom home theater, and fitness studio anchor the adults' world, while dedicated bunk rooms and a themed kids' playroom give younger generations their own. Below, a second kitchen, bar and game room, and six private suites form a home within a home — ensuring every family member has space to gather or retreat.",
+  "highlights": [
+    "Ski-in / ski-out access at Canyons at Park City Mountain",
+    "17,000 sq ft across multiple levels with panoramic mountain views",
+    "Full spa wing with fitness studio, massage room, steam room, and dry sauna",
+    "Dramatic floating staircase with steel stringers and glass railing",
+    "Curved wood ceiling and column system in great room",
+    "Dedicated ski room, boot room, and gear storage",
+    "Outdoor pool, spa, and covered patio with stone fireplace",
+    "Game room, kids playroom, and multiple family gathering spaces",
+    "Bar and butler's pantry with custom millwork",
+    "Architecture by Michael Upwall | Interior Design by Pam Smith Design"
+  ],
+  "categories": ["exteriors", "interiors", "specialties"],
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01-entry-motor-court.jpg", "caption": "Front entry and motor court at dusk" },
+      { "file": "images/exteriors/02-pool-dusk.jpg", "caption": "Pool and spa at dusk" },
+      { "file": "images/exteriors/03-porte-cochere.jpg", "caption": "Covered porte-cochère entry" },
+      { "file": "images/exteriors/04-aerial-valley.jpg", "caption": "Aerial view in White Pine Canyon" },
+      { "file": "images/exteriors/05-aerial-topdown.jpg", "caption": "Top-down aerial showing site plan" },
+      { "file": "images/exteriors/06-side-daytime.jpg", "caption": "Side elevation, daytime" },
+      { "file": "images/exteriors/07-pool-patio-side.jpg", "caption": "Pool, patio, and curved roofline at dusk" },
+      { "file": "images/exteriors/08-house-through-aspens.jpg", "caption": "Evening view through aspen grove" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01-great-room.jpg", "caption": "Great room with curved wood ceiling and panoramic windows" },
+      { "file": "images/interiors/02-kitchen.jpg", "caption": "Kitchen with marble island and wood cabinetry" },
+      { "file": "images/interiors/03-master-bedroom.jpg", "caption": "Master bedroom with curved window wall" },
+      { "file": "images/interiors/04-living-staircase.jpg", "caption": "Living area and floating staircase with pendant chandelier" },
+      { "file": "images/interiors/05-lower-family-room.jpg", "caption": "Lower level family room with stone fireplace" },
+      { "file": "images/interiors/06-kitchen-dining.jpg", "caption": "Kitchen and dining with curved columns and wood-knot pendant" },
+      { "file": "images/interiors/07-dining-room.jpg", "caption": "Formal dining room with custom built-in cabinetry" },
+      { "file": "images/interiors/08-kitchen-island.jpg", "caption": "Kitchen island with UFO pendants and forest views" },
+      { "file": "images/interiors/09-primary-suite.jpg", "caption": "Primary suite with fireplace and ski slope views" },
+      { "file": "images/interiors/10-guest-bedroom.jpg", "caption": "Guest bedroom suite" },
+      { "file": "images/interiors/11-sitting-room-views.jpg", "caption": "Sitting room with telescope and panoramic mountain views" },
+      { "file": "images/interiors/12-lower-living-room.jpg", "caption": "Lower level living room" },
+      { "file": "images/interiors/13-game-room.jpg", "caption": "Game room with ping pong and foosball" },
+      { "file": "images/interiors/14-kids-bunk-room.jpg", "caption": "Kids bunk room" },
+      { "file": "images/interiors/15-kids-playroom.jpg", "caption": "Kids playroom with ski slope views" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01-floating-staircase.jpg", "caption": "Floating staircase — wood treads, steel stringers, glass railing" },
+      { "file": "images/specialties/02-curved-columns-fireplace.jpg", "caption": "Curved wood column system and stone fireplace detail" },
+      { "file": "images/specialties/03-bar-butlers-pantry.jpg", "caption": "Bar and butler's pantry with custom millwork" },
+      { "file": "images/specialties/04-primary-bath.jpg", "caption": "Primary bath with frameless glass shower" },
+      { "file": "images/specialties/05-ski-room.jpg", "caption": "Dedicated ski and boot storage room" },
+      { "file": "images/specialties/06-gear-coat-room.jpg", "caption": "Ski gear and coat room with custom cubbies" },
+      { "file": "images/specialties/07-spa-reception.jpg", "caption": "Spa reception and prep area" },
+      { "file": "images/specialties/08-fitness-yoga-room.jpg", "caption": "Fitness and yoga studio with ski slope views" }
+    ]
+  }
+}

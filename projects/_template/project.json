@@ -1,0 +1,30 @@
+{
+  "slug": "project-slug",
+  "title": "Project Title",
+  "subtitle": "One-line tagline shown on the card and hero",
+  "location": "City, State",
+  "year": 2024,
+  "size": "4,200 sq ft",
+  "type": "Custom Home",
+  "status": "Completed",
+  "description": "2–3 sentence overview shown at the top of the project page.",
+  "highlights": [
+    "Highlight one — short phrase",
+    "Highlight two",
+    "Highlight three"
+  ],
+  "categories": ["exteriors", "interiors", "specialties"],
+  "mainImage": "images/main.jpg",
+  "images": {
+    "exteriors": [
+      { "file": "images/exteriors/01.jpg", "caption": "" },
+      { "file": "images/exteriors/02.jpg", "caption": "" }
+    ],
+    "interiors": [
+      { "file": "images/interiors/01.jpg", "caption": "" }
+    ],
+    "specialties": [
+      { "file": "images/specialties/01.jpg", "caption": "" }
+    ]
+  }
+}
